@@ -3,7 +3,7 @@
 Homehub ist eine Visualisierung, um HM-Geräte, Variablen, Programme aus einer CCU sowie verschiedener OCCU -Derrivate wie RaspberryMatic, pivCCU, Debmatic anzuzeigen, bzw. zu bedienen.
 Homehub wird seit 2015 kontinuierlich weiter entwickelt.
 Haupt-Augenmerk lag und liegt auf der Einfachheit und Übersichtlichkeit.
-Eingebunden werden Geräte, Heizungsgruppen, virtuelle Taster, Systemvariablen und Programme.
+Eingebunden werden Geräte, Heizungsgruppen, virtuelle Taster, CCU-Systemvariablen und CCU-Programme.
 
 Unterstützt werden z.Z. >200 Homematic Geräte (HM, HMW, HmIP, HmIPW) sowie ausgewählte CuxD Geräte. 
 
