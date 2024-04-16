@@ -364,3 +364,393 @@ Parameter | Inhalt | Hinweise
 </dd></dl>
 
 ***
+### sysvarpin
+
+Änderungssperre für Variablen über 4-stellige PIN
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/0a61bb34-28ee-45e4-a273-0ebcc421cc90)
+
+**Beispiel 1:** CCU Variable Typ Zahl
+
+Einbinden in der custom.json
+
+     {
+     "component":"sysvarpin",
+     "icon":"secur_burglary.png",
+     "display_name":"sysvarpin DC 0815",
+     "code":"0815",
+     "ise_id":"3000"
+     }
+
+
+<html>
+</head>
+<body lang="de-DE" link="#000080" vlink="#800000" dir="ltr">
+<dl><dd>
+	
+Parameter | Inhalt | Hinweise
+-- | -- | --
+"display_name" | "Text" | Anzeigetext, 				beliebig
+"code" | "0000" | 4-stellige 				PIN
+"ise_id | "ise-id" | Der 				CCU Variablen, "http://[IP-der-CCU]/addons/xmlapi/sysvarlist.cgi"
+"pinvalue" | "value1,value2, 				…. ,value_n" | Wertebezeichnungen 				aus der CCU-Variable, case sensitiv
+
+
+</dd></dl>
+
+**Beispiel 2:** CCU Variable Typ Logik- oder Werteliste
+
+Einbinden in der custom.json
+
+     {
+     "component":"sysvarpin",
+     "icon":"secur_burglary.png",
+     "display_name":"sysvarpin Werteliste_truefalse 4711",
+     "code":"4711",
+     "ise_id":"2512",
+     "pinvalue":"reduziert,normal,aus"
+     }
+
+* Bei einer Werteliste von mit den Werten A B C D, kann man mit "pinvalue":"A,B,C" die drei Werte schützen. "pinvalue":"A" würde nur bei A eine Pin-Abfrage erzeugen.
+* Bei wahr/falsch (true/false) ist dies identisch:"pinvalue":"true,false" schütze jede Änderung. "pinvalue":"true" lediglich das aktivieren der Variable. 
+
+**Hinweise:**
+* PIN-Eingabefenster muß geschlossen werden, kurz warten bis geänderter Wert sichtbar ist
+* Forum: https://homematic-forum.de/forum/viewtopic.php?f=41&t=76034&start=60#p762063
+
+***
+### Tagesschau
+
+Anzeige von Tagesschau in 100 Sekunden im Iframe
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/4e02e9d0-e68e-448a-9fa3-ce81220345ef)
+
+Einbinden in der custom.json
+
+     {
+     "component":"Tagesschau",
+     "name":"OK - Tagesschau in 100 Sekunden",
+     "icon": "it_radio.png"
+     }
+
+
+***
+### Tankerkönig
+
+Aktuelle Spritpreise. Je Tankstelle eine Zeile
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/9abde8d0-b3f3-45e3-9be6-a591742c2312)
+
+* eigenen API key holen https://creativecommons.tankerkoenig.de/   (rechts oben Tools auswählen)
+* Tankstellen ID herausfinden: https://creativecommons.tankerkoenig.de/TankstellenFinder/index.html
+
+Einbinden in der custom.json
+
+     {
+     "component": "Tankerkoenig",
+     "name": "Aral",
+     "icon": "scene_gas_station.png",
+     "api_key": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",	
+     "station_id": "51e3908d-b5ee-4cf6-89b1-2cbc4b6c2710",
+     "fuel_types": ["diesel", "e10", "e5"]
+     }
+
+
+<html>
+</head>
+<body lang="de-DE" link="#000080" vlink="#800000" dir="ltr">
+<dl><dd>
+	
+Parameter | Inhalt | Hinweise
+-- | -- | --
+"api_key" | "api-Key" | Eigener 				API-Key,  https://creativecommons.tankerkoenig.de/
+"station_id" | "ID" | ID 				der 				Tankstelle https://creativecommons.tankerkoenig.de/TankstellenFinder/index.html
+"fuel_types" | ["diesel", 				"e10", "e5"] | Name 				der Sorten, ACHTUNG eckige Klammern [ ]
+
+
+</dd></dl>
+
+***
+### weatherunderground
+
+Anzeige für Weatherunderground. Erfordert eigenen API-Key sowie eigene Wetterstation (pws).
+
+**Ungetestet**
+
+Einbinden in der custom.json
+
+     {
+     "component": "WeatherUnderground",
+     "name": "Wetter",
+     "icon": "weather_sunrise.png",
+     "api_key": "123456789123456789123456789aaaaa",
+     "station": "pws:IBRHL82"
+     }
+
+
+***
+
+### Sonnenstand
+
+Anzeige der in der CCU berechneten Systemvariablen von Azimuth und Elevation der Sonne.
+Die Datei Sonnenstand.php ist nicht Bestandteil der standard Homehub-ZIP Datei und muss erst erstellt werden.
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/d3389026-1c19-40b6-a738-72f36f2ac6f3)
+
+1. Falls nicht schon vorhanden, erstellen von zwei CCU Systemvariablen
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/ee6f0b7f-b165-4b49-86d1-0aac19917d42)
+
+2. Erstellen eines CCU-Programms mit zeitgesteuertem, wiederkehrendem Trigger (z.B. alle 5min)
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/e1992048-f72f-40bb-878d-6328c163f91f)
+
+Skript
+
+     !  Azimut und Elevation aus Systemvariablen holen
+     !  Name Azimut Systemvariable  : SV_Sonne_Azimut    / Typ: Zahl / Wert: -360 bis 360  / Horizontalwinkel
+     !  Name Altitude Systemvariable: SV_Sonne_Elevation / Typ: Zahl / Wert: -180 bis 180  / Höhenwinkel 
+     
+     !  Auslesen der neuen Werte in die o.g. Systemvariablen
+     dom.GetObject("SV_Sonne_Azimut").State(system.SunAzimuth().Round(1));
+     dom.GetObject("SV_Sonne_Elevation").State(system.SunAltitude().Round(1));
+
+
+**Hinweis:** ich habe hier auf eine Nachkommastelle gerundet .Round(1), das kann ja geändert werden.
+
+
+3. Erstellen einer Datei Sonnenstand.php im Verzeichnis /VerzeichnisDesWebservers/homehub/custom/components sowie die zwei data-id’s in zeile 7+8 durch die eigenen ise-id’s ersetzen
+
+Inhalt
+
+     <?php
+     
+     function Sonnenstand($component) {
+         return '<div class="hh">'
+             . '<div class="pull-left"><img src="icon/' . $component["icon"] . '" class="icon">' . $component["name"] . '</div>'
+             . '<div class="pull-right">'
+             . '<span class="info">Sonne Azimut:<span class="info" data-id="16598" data-component="SysVar" data-datapoint="4" data-unit="&deg"></span></span>'
+             . '<span class="info">Sonne Elevation:<span class="info" data-id="16599" data-component="SysVar" data-datapoint="4" data-unit="&deg"></span></span>'
+             . '</div>'
+             . '<div class="clearfix"></div>'
+         . '</div>';
+     }
+
+Einbinden in der custom.json
+
+     {
+     "component": "Sonnenstand",
+     "name": "OK - Sonne",
+     "icon": "weather_sun.png"
+     }
+
+
+Eine hilfreiche Seite mit Solar-, Geo- und Photovoltiakdaten
+https://www.sonnenverlauf.de/#/50.9383,6.9586,9/2024.01.29/08:45/1/3
+
+***
+### Mondphase
+
+Anzeige der in der CCU berechneten Systemvariablen für Mondphase, -stand, -tag, sowie nächstem 	Vollmond.
+Die Datei Mondphase.php ist nicht Bestandteil der standard Homehub-ZIP Datei und muss erst erstellt werden.
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/08859518-841b-4e27-9935-0358947a7752)
+
+Falls nicht schon vorhanden, erstellen von vier CCU Systemvariablen
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/eb8dcdbe-2db6-4063-984e-ebd3deb33e9c)
+
+
+Erstellen eines CCU-Programms mit zeitgesteuertem Trigger 1x pro Tag (z.B. um 0:15)
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/eff0ebf8-2883-4ab3-99b8-4e8c4d796c6d)
+
+Skript aus HM-Forum
+
+     !Testversion V2.1
+     !Script zur Mondphasenberechnung von Dako V1.1
+     !Erweiterung Mondphase zu- oder abnehmend von hanan V2.0
+     !Erweiterung Mondtag für Sera LED Moonlight Kit V2.1
+     !---------------------------------------------------
+     !Hinweise:
+     !Die Berechnung erfolgt mit dem durchschnittlichen synodischen Mondmonat, weshalb keine
+     !Stundengenaue Berechnung erfolgen kann
+     !---------------------------------------------------
+     !Systemvariablen:
+     !naechster_Vollmond (Zeichenkette): naechster Vollmond
+     !Mondstand (Zeichenkette): Mondphase in % (Neumond = 0%)
+     !Mondphase (Zeichenkette): Mondphase in Textform
+     !Mondtag (Zeichenkette): Mond-Kalender in Textform
+     !---------------------------------------------------
+     !Variablen definieren
+     real a_1 = 1.0*(system.Date("%F %X").ToTime().ToInteger()); !aktueller UNIX-Timestamp (1374688453)
+     real a_2 = 1106652740.0;!referenz vollmond
+     real a_3 = 2551443.0;!synodischer mondmonat
+     real a_4 = 1105362167.0;!referenz neumond
+     
+     !Aktuelle Mondphase
+     real x2 = ((a_1-a_4)/a_3);
+     integer x3 = x2.ToInteger();
+     real x4 = (x2-x3)*200;
+     integer x5 = x4.ToInteger();
+     
+     string z3 = "Fehler!";
+     string z4 = "Fehler!";
+     
+     if(x5 <=200){real x6 = x5-200;}
+     if(x5 <=100){real x6 = x5;}
+     
+     if(x5 <= 205){z3 = "Neumond";}
+     if(x5 <= 195){z3 = "abnehmender Halbmond";}
+     if(x5 <= 150){z3 = "abnehmender Vollmond";}
+     if(x5 <= 105){z3 = "Vollmond";}
+     if(x5 <= 95){z3 = "zunehmender Halbmond";}
+     if(x5 <= 50){z3 = "zunehmender Neumond";}
+     if(x5 <= 5){z3 = "Neumond";}
+     
+     if(x5 <= 198) {z4 = "Tag 14";}
+     if(x5 <= 191) {z4 = "Tag 13";}
+     if(x5 <= 184) {z4 = "Tag 12";}
+     if(x5 <= 177) {z4 = "Tag 11";}
+     if(x5 <= 170) {z4 = "Tag 10";}
+     if(x5 <= 163) {z4 = "Tag 9";}
+     if(x5 <= 156) {z4 = "Tag 8";}
+     if(x5 <= 149) {z4 = "Tag 7";}
+     if(x5 <= 142) {z4 = "Tag 6";}
+     if(x5 <= 135) {z4 = "Tag 5";}
+     if(x5 <= 128) {z4 = "Tag 4";}
+     if(x5 <= 121) {z4 = "Tag 3";}
+     if(x5 <= 114) {z4 = "Tag 2";}
+     if(x5 <= 107) {z4 = "Tag 1";}
+     if(x5 <= 100) {z4 = "Tag 29";}
+     if(x5 <= 93) {z4 = "Tag 28";}
+     if(x5 <= 86) {z4 = "Tag 27";}
+     if(x5 <= 79) {z4 = "Tag 26";}
+     if(x5 <= 72) {z4 = "Tag 25";}
+     if(x5 <= 65) {z4 = "Tag 24";}
+     if(x5 <= 58) {z4 = "Tag 23";}
+     if(x5 <= 51) {z4 = "Tag 22";}
+     if(x5 <= 46) {z4 = "Tag 21";}
+     if(x5 <= 39) {z4 = "Tag 20";}
+     if(x5 <= 32) {z4 = "Tag 18";}
+     if(x5 <= 25) {z4 = "Tag 18";}
+     if(x5 <= 18) {z4 = "Tag 17";}
+     if(x5 <= 11) {z4 = "Tag 16";}
+     if(x5 <= 4) {z4 = "Tag 15";}   
+     
+     dom.GetObject("Mondstand").State(x6.ToString(0)#" %");!Ausgabe als Prozentzahl
+     dom.GetObject("Mondphase").State(z3);!Ausgabe als Text
+     dom.GetObject("Mondtag").State(z4);!Ausgabe als Text
+     
+     !Naechster Vollmond am:
+     while(a_2 <= a_1){a_2 = a_2 + a_3;}
+     real x1 =  a_2.ToTime();
+     string y1 = x1.Format("%d.%m.%Y");
+     dom.GetObject("naechster_Vollmond").State(y1);
+     
+
+Erstellen einer Datei Mondphase.php im Verzeichnis /VerzeichnisDesWebservers/homehub/custom/components sowie die vier data-id’s in zeile 7-10 durch die eigenen ise-id’s ersetzen.
+
+Inhalt
+
+     <?php
+     
+     function Mondphase($component) {
+         return '<div class="hh">'
+             . '<div class="pull-left"><img src="icon/' . $component["icon"] . '" class="icon">' . $component["name"] . '</div>'
+             . '<div class="pull-right">'
+             . '<span class="info"><span class="info" data-id="23742" data-component="SysVar" data-datapoint="" data-unit=""></span>'
+             . '<span class="info">Mondstand:<span class="info" data-id="23741" data-component="SysVar" data-datapoint="" data-unit=""></span>'
+             . '<span class="info">Mondtag:<span class="info" data-id="23743" data-component="SysVar" data-datapoint=""></span>'
+             . '<span class="info">Vollmond am:<span class="info" data-id="23740" data-component="SysVar" data-datapoint="" data-unit=""></span>'
+             . '</div>'
+             . '<div class="clearfix"></div>'
+         . '</div>';
+     }
+
+Einbinden in der custom.json
+
+     {
+     "component": "Mondphase",
+     "name": "OK - Mond",
+     "icon": "weather_moon_phases_7_half.png"
+     }
+
+***
+
+### Sonnenaufuntergang
+
+Homehub bring von Hause aus schon Sonnenauf- und untergangszeiten mit und zeigt diese ober rechts neben der Uhr.
+Für diejenigen, welche aus - wie auch immer gearteten Gründen - diese aber als Zeile in der View haben 	möchten, können wie u.a. vorgehen.
+
+Die Datei Sonnenaufuntergang.php ist nicht Bestandteil der standard Homehub-ZIP Datei und muss erst erstellt werden.
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/12f79bac-7ccd-4b81-bd89-a1cc10af9546)
+
+Falls nicht schon vorhanden, erstellen von zwei CCU Systemvariablen
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/b7d5cd77-0b40-4bf4-9cb8-0f82466aeb3b)
+
+Erstellen eines CCU-Programms mit zeitgesteuertem Trigger 1x pro Tag (z.B. um 0:15)
+(ich habe das zusammen mit der Mondphase in einem Programm)
+
+Skript
+
+
+     object sysvarSA = (dom.GetObject(ID_SYSTEM_VARIABLES)).Get("Sonnenaufgang");
+     object sysvarSU = (dom.GetObject(ID_SYSTEM_VARIABLES)).Get("Sonnenuntergang");
+     if ( (sysvarSA) && (sysvarSU) && (sysvarSA.ValueSubType() == istChar8859)  && (sysvarSU.ValueSubType() == istChar8859) ){
+     sysvarSA.State(system.SunriseTime("%H:%M"));
+     sysvarSU.State(system.SunsetTime("%H:%M"));}
+
+
+Erstellen einer Datei Sonnenaufuntergang.php im Verzeichnis /VerzeichnisDesWebservers/homehub/custom/components sowie die zwei data-id’s in zeile 7+8 sind durch die eigenen ise-id’s ersetzen
+
+     <?php
+     
+     function Sonnenaufuntergang($component) {
+     return '<div class="hh">'
+             . '<div class="pull-left"><img src="icon/' . $component["icon"] . '" class="icon">' . $component["name"] . '</div>'
+             . '<div class="pull-right">'
+             . '<span class="info">Sonnenaufgang:<span class="info" data-id="23841" data-component="SysVar" data-datapoint="" data-unit=""></span></span>'
+             . '<span class="info">Sonnenuntergang:<span class="info" data-id="23842" data-component="SysVar" data-datapoint="" data-unit=""></span></ span>'
+             . '</div>'
+             . '<div class="clearfix"></div>'
+         . '</div>';
+     }
+
+Einbinden in der custom.json
+
+     {
+     "component": "Sonnenaufuntergang",
+     "name": "OK - Sonne A/U",
+     "icon": "weather_sunrise.png"
+     }
+
+
+***
+### Webcam
+
+**Ungetestet, WIP**
+
+Einbinden in der custom.json
+
+
+<html>
+</head>
+<body lang="de-DE" link="#000080" vlink="#800000" dir="ltr">
+<dl><dd>
+	
+Parameter | Inhalt | Hinweise
+-- | -- | --
+name | angezeigter 				Name |  
+url | URL 				zum Bild |  
+Icon | Icon |  
+autorefresh | 0, 				1 | 1 				= aktualisiert 				selbstständig, 				 0 = statisch
+aufgeklappt | 0, 				1 | 0 				zugeklappt, 1 aufgeklappt - standard =1
+
+</dd></dl>
+
+
+***
+
