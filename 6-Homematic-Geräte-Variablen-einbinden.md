@@ -1,0 +1,142 @@
+### Allgemeines Einbinden
+
+**Hinweis:** Geräte/Variablen/etc. der CCU werden über ihren Namen und nicht über ihre ID eingebunden.
+Falls man also Namen in der CCU ändern sollte, kann das auch die Notwendigkeit einer entsprechenden Anpassung in Homehub nach sich ziehen.
+Doppelte Namensvergabe sollte auch hier nicht erfolgen.
+
+HM Geräte/Variablen in die eigenen Seiten (categories) einbinden.
+
+Geräte werden hier den in der categories.json definierten (Unter-)Kategorien zugeordnet. Ein Block für eine (Unter-)Kategorie beginnt mit deren Namen und wird in eckige Klammern ([ ... ],) gesetzt.
+
+Das Anlegen und die Zuordnung erfolgt in der /homehub/config/**custom.json**
+
+    "WZ Heizung/Klima":[
+    {
+    "name":"WZ-Heizgruppe:1",
+    "icon":"sani_heating.png",
+    "display_name":"Heizung"
+    },
+
+    {
+    "name":"CUxD-WZ-Regler:1",
+    "icon":"temp_dew_point.png",
+    "display_name":"TRh-Sensor"
+    },
+
+    {
+    "name":"CO2",
+    "icon":"temp_dew_point.png",
+    "display_name":"CO2"
+    }
+    ],
+
+    "WZ Fenster":[
+    {
+    "name":"WZ-Jalousie Bedienung",
+    "icon":"fts_shutter_attention.png",
+    "display_name":"Jalousie"
+    },
+
+    {
+    "name":"Lueften Test",
+    "icon":"fts_window_2w_gn.png",
+    "display_name":"Lueften ?"
+    },
+
+    {
+    "name":"Status Fenster",
+    "icon":"fts_window_2w_gn.png",
+    "display_name":"Fenster Status ?"
+    },
+
+    {
+    "name":"WZ-Fenster-links:1",
+    "icon":"fts_window_2w_open_l.png",
+    "display_name":"Fenster links"
+    },
+
+    {
+    "name":"WZ-Fenster-mitte:1",
+    "icon":"fts_window_2w_open_l.png",
+    "display_name":"Fenster mitte"
+    },
+
+    {
+    "name":"WZ-Fenster-rechts:1",
+    "icon":"fts_window_2w_open_l.png",
+    "display_name":"Fenster rechts"
+    }
+    ],
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/0bb3314d-63d6-44da-b919-94ec2dec7177)
+
+
+<html>
+
+</head>
+<body lang="de-DE" link="#000080" vlink="#800000" dir="ltr"><p style="line-height: 100%; margin-bottom: 0cm">
+<font face="Liberation Serif, serif">Parameter für config.json</font></p>
+<dl><dd>
+	
+Parameter | Inhalt/Zustände | Anwendung 				& Hinweise
+-- | -- | --
+"name" | "Name 				in CCU" | EXAKTER 				Name des Gerätekanals, Variable
+"icon" | "name 				der png-Datei | Siehe 				Abschnitt 1.2
+"display_name" | "beliebig" | Angezeigter 				Name
+"append_divider" | "true 				\| false" | Schmaler 				Spacer unter diesem Eintrag
+"operate" | "true 				\| false" | Steuern 				der Bedienbarkeit von CCU Variablen, default=true
+‍‍‍"indicator" | siehe 				3.4.2.1 | Siehe 				3.4.2.1
+‍‍‍"color" | "HEX-Wert" | Farbe 				des Farbindikatorks links in der Zeile.  Experte: 				in der PHP Datei von dem Gerätetyp den "color" Wert 				ändern, wirkt global!
+‍‍‍"Label" | "beliebig" | Nur 				für CCU-Programme, ändert Bezeichnung des Buttoms
+‍"showtime" | "true 				\| false" | Nur 				bestimmte Geräte, siehe 3.4.2.2
+
+
+</dd></dl>
+<p style="line-height: 100%; margin-bottom: 0cm"><br/>
+
+</p>
+
+
+***
+
+### Farbe Statusindikator (indicator)
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/abd9643b-3cc5-4379-93e9-ccc443310691)
+
+Mit "indicator" kann die Farbe des Status-Indikators beeinflusst werden. Die Farbzuordnung ist:
+	false: Aus (grau)
+	true: Ein (grün)
+	warn: Warnung (gelb)
+	alarm: Alarm (rot)
+
+Verwendung
+1. für CCU-Variable des Typs Logik oder Werteliste
+Beispiel: 
+„indicator“: "1,true;0,warn;3,alarm" – CCU-Werteliste mit maximal 5 Werten. Wert 2 und 5 werden hier automatisch auf false (=grau) gesetzt.
+Hinweis: der Wert des ersten Textes in einer CCU-Variablen des Typs Logik oder Werteliste ist immer Null (0)
+
+2. Für CCU-Variable des Typs Zahl
+Beispiel:
+"indicator": "40,true;60,warn;100,alarm" – Vergleichsoperanden werden nicht gebraucht. Hier wird bei <=40 grün, bei <=60 gelb und <=100 rot angezeigt.
+
+***
+
+### Timestamp anzeigen (showtime)
+
+Mit "showtime" kann man für ausgewählte Geräte sowie Systemvariablen und CCU Programme den 	verkürzten Timestamp der letzten Änderung anzeigen lassen. Z.Z. unterstützt werden:
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/0988744c-b126-4d79-a379-1d5b9457a950)
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/0489a707-6cc2-4d0d-a0d7-700a945a873a)
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/05d7949a-9903-4044-81b3-6c93006d22b8)
+
+Einbindung in custom.json
+
+     {
+     "name":"Anwesenheit",
+     "icon":"secur_burglary.png",
+     "display_name":"Anwesenheit",
+     "indicator": "0,false;1,true;2,warn;3,alarm",
+     "color": "#00CC33",
+     "showtime":"true"
+     }
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/ae2aaa90-9827-4e97-97a2-8035d84d65e1)
