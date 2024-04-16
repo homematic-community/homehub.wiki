@@ -12,7 +12,7 @@ Virtuelle CCU-Jack Geräte werden nicht unterstützt (Einbindung ggfls. über de
 Dieses Dokument soll helfen, den Einstieg zu erleichtern - insbesondere auch für jene, bei denen z.B. PHP-Programmierung, json-Syntax, o.ä. nicht Bestandteil der Muttermilch waren (so wie bei mir).
 Eine eigenes, funktionales Homehub kann aber mit recht wenig Aufwand und etwas Achtsamkeit bei der Syntax in den Konfigurations-Dateien schnell erreicht werden. 
 
-Für Fragen, empfiehlt sich auch das Homematic-Forum und hier insbesondere die Haupt-Threads zu der jeweils aktuellen Version, z.Z: https://homematic-forum.de/forum/viewtopic.php?f=41&t=79208
+Für Fragen, empfiehlt sich auch das Homematic-Forum und hier insbesondere die Haupt-Threads zu der jeweils aktuellen Version, z.Z: https://homematic-forum.de/forum/viewtopic.php?f=41&t=82105
 
 ![grafik](https://github.com/homematic-community/homehub/assets/34574073/6d0fe037-458e-4efe-98df-77de3b6fafef)
 
