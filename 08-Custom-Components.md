@@ -142,10 +142,9 @@ Parameter | Inhalt | Hinweise
 
 Komponente, um externe URLs auf einer neuen Seite aufzurufen
 
-![grafik](https://github.com/homematic-community/homehub/assets/34574073/b55ee4ab-efbe-4229-b473-7f09a82bead9)
-
 **Beispiel 1**
 Um in der Navigationsleiste ggf. die ein oder andere Schaltfläche sparen zu können, kann man ExtLink als Element einbinden und darüber z.B. eine Kategorie über die index.php anzuzeigen (hier die Liste der Systemvariablen)
+
 
 Einbinden in der custom.json
 
@@ -156,6 +155,29 @@ Einbinden in der custom.json
      "url": "/index.php/Systemvariablen",
      "color": "#CC0000"
      }
+
+oder
+
+     {
+        "component": "ExtLink",  
+        "name": "Systemvariablen",
+        "icon": "control_clear.png",
+        "url": "/?seite=Systemvariablen",
+        "color": "#CC0000"
+     }
+
+oder falls der Standard-Port des Webservers nicht 80 ist
+
+     {
+        "component": "ExtLink",  
+        "name": "Systemvariablen",
+        "icon": "control_clear.png",
+        "url": "/homehub/?seite=Systemvariablen",
+        "color": "#CC0000"
+     }
+
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/b5890ae1-c9c7-480b-8ddf-87cd2fc44d85)
 
 
 <html>
