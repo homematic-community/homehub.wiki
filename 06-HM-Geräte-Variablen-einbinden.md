@@ -140,3 +140,26 @@ Einbindung in custom.json
      }
 
 ![grafik](https://github.com/homematic-community/homehub/assets/34574073/ae2aaa90-9827-4e97-97a2-8035d84d65e1)
+
+
+***
+
+### FALMOT einbinden
+
+Anders als bei anderen Komponenten, ist es egal, welches Kanal bei "name" angegeben wird.
+Es werden in der Visualisierung grundsätzlich alle 12 Kanäle der FALMOT angezeigt.
+Möchte man nur bestimmte Kanäle anzeigen, so kann dies über den zusätzliche Parameter "channels" erfolgen.
+
+![FAL](https://github.com/homematic-community/homehub/assets/34574073/158d3f86-7e75-430e-a8d6-eaef3b287981)
+
+     {
+     "name": "FALMOT:1",
+     "icon": "falmot.png",
+     "display_name": "Heizkreise Wohnen",
+     "channels": "1,2,3,4,5"
+     }
+
+Ref.: https://homematic-forum.de/forum/viewtopic.php?f=41&t=76034
+
+***
+
