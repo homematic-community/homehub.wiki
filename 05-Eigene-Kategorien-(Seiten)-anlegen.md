@@ -52,19 +52,6 @@ Bei der Namensvergabe sollte darauf geachtet werden, dass man nicht schon existi
 
 
 <html>
-<head>
-	
-	<title></title>
-	<meta name="generator" content="LibreOffice 7.6.4.1 (Windows)"/>
-	<style type="text/css">
-		@page { size: 21cm 29.7cm; margin: 2cm }
-		th p { font-weight: bold; text-align: center; orphans: 0; widows: 0; background: transparent }
-		td p { orphans: 0; widows: 0; background: transparent }
-		p { line-height: 115%; margin-bottom: 0.25cm; background: transparent }
-		strong { font-weight: bold }
-		a:visited { color: #800000; text-decoration: underline }
-		a:link { color: #000080; text-decoration: underline }
-	</style>
 </head>
 <body lang="de-DE" link="#000080" vlink="#800000" dir="ltr"><p style="line-height: 100%; margin-bottom: 0cm">
 <font face="Liberation Serif, serif">Parameter für categories.json</font></p>
@@ -78,18 +65,32 @@ Parameter | Inhalt/Zustände | Anwendung 				& Hinweise
 "visible" | "true 				\| false" | Kategorie 				wird angezeigt Ja/Nein
 "append_divider" | "true 				\| false" | Schmaler 				Spacer unter diesem Eintrag
 
-
-
 </dd></dl>
-<p style="line-height: 100%; margin-bottom: 0cm"><br/>
 
-</p>
-<p style="line-height: 100%; margin-bottom: 0cm"><br/>
 
-</p>
-<p style="line-height: 100%; margin-bottom: 0cm"><font face="Liberation Serif, serif"><span style="text-decoration: none"><b><span style="background: transparent">	</span></b></span><u><b><span style="background: transparent">Hinweis:</span></b></u>
+**Alternativer Weg, Unterkategorien zu definieren**
+Hiermit kann man gegenüber der obigen Version noch einen separaten Anzeigenamen über "display_name" definieren. Praktisch, um doppelte Namensvergabe zu umgehen.
 
-Editor mit UTF-8 encoding verwenden	 </font>
+
+     {
+     "name": "Erdgeschoss",
+     "icon": "control_building_eg.png",
+     "subcategories": [
+       {
+       "name": "EG_Licht",
+       "display_name": "Licht"
+       },
+
+       {
+       "name": "EG_Rolll&aumlden",
+       "display_name": "Rolll&aumlden"
+       },
+     
+           :
+           :
+
+
+**Hinweis:** Editor mit UTF-8 encoding verwenden	 </font>
 
 ***
 ### Home-Funktion
