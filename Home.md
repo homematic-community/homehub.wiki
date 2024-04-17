@@ -1,5 +1,3 @@
-**Dieses WIKI ist WIP.** Die letzte version im PDF-Format ist hier zu finden [Homematic-Forum](https://homematic-forum.de/forum/viewtopic.php?f=41&t=81476)
-
 Homehub ist eine Visualisierung, um HM-Geräte, Variablen, Programme aus einer CCU sowie verschiedener OCCU -Derrivate wie RaspberryMatic, pivCCU, Debmatic anzuzeigen, bzw. zu bedienen.
 Homehub wird seit 2015 kontinuierlich weiter entwickelt.
 Haupt-Augenmerk lag und liegt auf der Einfachheit und Übersichtlichkeit.
@@ -22,7 +20,7 @@ Für Fragen, empfiehlt sich auch das Homematic-Forum und hier insbesondere die H
 ![grafik](https://github.com/homematic-community/homehub/assets/34574073/6d0fe037-458e-4efe-98df-77de3b6fafef)
 
 
-
+Die letzte version im PDF-Format ist hier zu finden [Homematic-Forum](https://homematic-forum.de/forum/viewtopic.php?f=41&t=81476)
 
 ***
 
