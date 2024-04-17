@@ -97,12 +97,22 @@ Benötigt wird/werden immer:
 1. die ise-id(s) des/der anzuzeigenden Werte(s) oder Variablen
 2. ein cronjob auf dem Webserver für "diagramm_collect.php" (Pfade ggfls anpassen)
 
-`*/1 * * * * cd /var/www/html/homehub/ && /usr/bin/php /var/www/html/homehub/diagramm_collect.php >/dev/null 2>&1`
+`*/1 * * * * curl --silent http://localhost/homehub/diagramm_collect.php >/dev/null 2>&1`
+
+oder falls der WebServer-Port nicht 80 ist
+
+`*/1 * * * * curl --silent http://localhost[:port]/homehub/diagramm_collect.php >/dev/null 2>&1`
 
 Bei der Synology kann man eine Aufgabe erstellen. (täglich wiederholen, Start 0:00, jede Minute, Ende 23:59)
-Skript ausführen (IP/Pfad  ggf. anpassen.): 
-`curl http://192.168.178.117/homehub4/diagramm_collect.php`
+Skript ausführen (IP/Pfad  ggf. anpassen.):
+ 
+`curl http://IPdesWebServers/homehub/diagramm_collect.php`
 
+oder falls der WebServer-Port nicht 80 ist
+
+curl http://IPdesWebServers[:port]/homehub/diagramm_collect.php
+
+.
 **Option 1** - Einfach
 
 Einbinden in der custom.json
@@ -349,24 +359,26 @@ Parameter | Inhalt | Hinweise
 
 ***
 ### Multiview
-WIP
 
-Anzeige von Werten/Inhalten für verschiedene Geräte/Variablen in einer kombinierten Zeile
+Anzeige von maximal 5 Werten/Inhalten für verschiedene Geräte/Variablen in einer kombinierten Zeile
 
-![grafik](https://github.com/homematic-community/homehub/assets/34574073/638577cb-ca6f-4b4c-9cd4-9fd540a5cc95)
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/23db8436-c88a-4f21-94b5-8ea755accc9f)
 
+Wenn "ise_component" und "ise_datapoint" mit angegeben werden, werden die Formatierungen aus den dateien im Verzeichnis /homehub/components übernommen.
 
 Einbinden in der custom.json
 
      {
-     "component":"MultiView",
-     "name":"NOK MultiView L1-L3",
-     "icon":"time_graph.png",
-     "ise_id":"19465,19466,19467",
-     "ise_unit":"W L1,W L2,W L3",
-     "ise_component":"3EM_Watt_L1,3EM_Watt_L2,3EM_Watt_L3",
-     "ise_datapoint":",,"
+	"component":"MultiView",
+	"name":"Temperaturen Ist Aussen | WZ | SZ | Bad",
+	"icon":"temp_temperature.png",
+	"ise_id":"9825,18936,18858,19014",
+	"ise_unit":",,", 
+	"ise_component":"HmIP-STHO-A,HmIP-HEATING,HmIP-HEATING,HmIP-HEATING",
+	"ise_datapoint":"ACTUAL_TEMPERATURE,ACTUAL_TEMPERATURE,ACTUAL_TEMPERATURE,ACTUAL_TEMPERATURE",
+	"color":"#FF8800"
      }
+
 
 
 <html>
@@ -377,15 +389,17 @@ Einbinden in der custom.json
 Parameter | Inhalt | Hinweise
 -- | -- | --
 "ise_id" | "ise-id" | Der 				CCU Systemvariablen
-"ise_unit" | "Text" | Optionale 				Bezeichnung der Unit für die Werte
-"ise_component" | ? | ?
-"ise_datapoint | ? | ?
+"ise_unit" | "Text" | Optionale 				Angabe einer Einheit für die Werte
+"ise_component" | "name 				der componente" | Optional, 				case sensitiv. Idealerweise der Dateiname der Komponente in 				/homehub/components (ohne das .php)
+"ise_datapoint | "name 				des CCU datenpunktes" | Optional, 				case 				sensitiv. Kann z.B. aus der XML-API Liste statelist.cgi entnommen 				werden
 "ise_datavaluelist" | ? | ?
-
 
 </dd></dl>
 
+**Bemerkung:** in der HmIP-HEATING.php ist der CCU-Datenpunkt SET_POINT_TEMPERATURE als SET_TEMPERATURE definiert. Somit muß hier auch SET_TEMPERATURE als ise_datapoint angegeben werden und nicht der originalname wie sonst.
+
 ***
+
 ### sysvarpin
 
 Änderungssperre für Variablen über 4-stellige PIN
