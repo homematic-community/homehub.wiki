@@ -24,5 +24,7 @@ Für Fragen, empfiehlt sich auch das Homematic-Forum und hier insbesondere die H
 
 
 
-**Changelog:**
+***
+
+### **Changelog:**
 16.04.2024 - initial commit
