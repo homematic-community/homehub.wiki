@@ -96,6 +96,44 @@ Parameter | Inhalt/Zustände | Anwendung 				& Hinweise
 
 </p>
 
+**Beispiel 1**
+
+	       	{
+        	"name":"Anwesenheit",
+		"icon":"secur_burglary.png",
+		"display_name":"Anwesenheit",
+		"indicator": "0,false;1,true;2,warn;3,warn",
+		"color": "#FF0000",
+		"showtime":"true"
+       		}
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/19f9dfe6-6b0a-46db-88d7-172a9c962b68)
+
+**Beispiel 2**
+
+     {
+     "name":"Status Fenster",
+     "icon":"fts_window_2w_gn.png",
+     "display_name":"Fenster Status ?",
+     "showtime":"true",
+     "color":"#EECBAD"
+     },
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/26734131-3f1c-4b8c-8a4a-959dd312299b)
+
+**Beispiel 3**
+
+     {
+     "name":"Waesche Timer",
+     "icon":"scene_laundry_room_fem.png",
+     "display_name":"W&aumlsche Timer",
+     "indicator": "0,false;4,alarm;10,warn;60,true",
+     "showtime":"true",
+     "color":"#30D5C8",
+     "append_divider":"true"
+     }
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/76a5f6c1-7b9d-4c7e-bd50-23fd72069d74)
 
 ***
 
@@ -162,4 +200,22 @@ Möchte man nur bestimmte Kanäle anzeigen, so kann dies über den zusätzliche 
 Ref.: https://homematic-forum.de/forum/viewtopic.php?f=41&t=76034
 
 ***
+
+### Einbinden des LED-Displays HM-OU-LED16
+
+Farbindikatoren für HM-OU-LED16
+Als Erweiterung lässt sich das komplette Display wie in real abbilden (siehe Beschreibung in components\hm-ou-led16.php)
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/a55da81b-e43a-4752-a3ee-5dcb373c423c)
+
+Einbinden in der custom.json
+
+     {
+     "name":"ZZ LED 01 RoDG",
+     "icon":"secur_burglary.png",
+     "display_name":"TESDT",
+     "label":"ZZ LED 01 RoDG,ZZ LED 02 RoEG,ZZ LED 03 FeDG,ZZ LED 04 FeWC,ZZ LED 05 FeKü,ZZ LED 06 FeWZ,ZZ LED 07 FeGa,ZZ LED 08 TüGa,ZZ LED 09 AlSt,ZZ LED 10 Alrm,ZZ LED 11 KGLi,ZZ LED 12 AULi,ZZ LED 13 AUSt,ZZ LED 14 GaAl,ZZ LED 15 GaBw,ZZ LED 16 GaTo"
+     }
+
+Siehe auch https://homematic-forum.de/forum/viewtopic.php?f=41&t=79208&start=310#p798181
 
