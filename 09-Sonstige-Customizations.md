@@ -79,22 +79,3 @@ Wird kein Icon angezeigt, statt 0 und 1 mal false und true probieren oder umgeke
 Wird das alte Icon angezeigt, mal einen Browser-Reload (mit gehaltener Shift-Taste) durchführen. 
 
 
-***
-
-### Einbindung LED-Display HM-OU-LED16
-
-Farbindikatoren für HM-OU-LED16
-Als Erweiterung lässt sich das komplette Display wie in real abbilden (siehe Beschreibung in components\hm-ou-led16.php)
-
-![grafik](https://github.com/homematic-community/homehub/assets/34574073/a55da81b-e43a-4752-a3ee-5dcb373c423c)
-
-Einbinden in der custom.json
-
-     {
-     "name":"ZZ LED 01 RoDG",
-     "icon":"secur_burglary.png",
-     "display_name":"TESDT",
-     "label":"ZZ LED 01 RoDG,ZZ LED 02 RoEG,ZZ LED 03 FeDG,ZZ LED 04 FeWC,ZZ LED 05 FeKü,ZZ LED 06 FeWZ,ZZ LED 07 FeGa,ZZ LED 08 TüGa,ZZ LED 09 AlSt,ZZ LED 10 Alrm,ZZ LED 11 KGLi,ZZ LED 12 AULi,ZZ LED 13 AUSt,ZZ LED 14 GaAl,ZZ LED 15 GaBw,ZZ LED 16 GaTo"
-     }
-
-Siehe auch https://homematic-forum.de/forum/viewtopic.php?f=41&t=79208&start=310#p798181
