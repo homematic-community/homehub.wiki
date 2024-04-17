@@ -16,7 +16,7 @@ Dateien innerhalb des Homehub-ZIPs – hier finden sich verschiedene Hinweise zu
 * V3.0 Homepage von Gerti https://github.com/Gerti1972/homehub
 * V1 Github Seite von braindead https://github.com/braindead1/HomeHub-WebUI
 
-**Icons**
-* Eine Übersicht der Icons kann aufgerufen werden mit - http://ipdeswebservers/homehub/icon/index.php
-* Github Seite: https://github.com/OpenAutomationProject/knx-uf-iconse (CC BY-SA 3.0)
-
+**Verschiedene**
+* Eine Übersicht der Icons kann aufgerufen werden mit - http://IPdesWebServers/homehub/icon/index.php
+* Icons - Github Seite: https://github.com/OpenAutomationProject/knx-uf-iconse (CC BY-SA 3.0)
+* JSON Datei auf Syntaxfehler überprüfen  https://jsonformatter.curiousconcept.com/
