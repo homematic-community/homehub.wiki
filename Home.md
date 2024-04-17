@@ -25,4 +25,14 @@ Die letzte version im PDF-Format ist hier zu finden [Homematic-Forum](https://ho
 ***
 
 ### **Changelog:**
-16.04.2024 - initial commit
+16.04.2024 
+- initial commit
+
+17.04.2024
+* Kapitel 01 - JSON check hinzugefügt
+* Kapitel 05 - alt. Weg für Unterkategorien
+* Kapitel 06 - FALMOT hinzugefügt
+* Kapitel 06 - HM-OU-LED16 hierhin verschoben, allgem. Beispiele hinzugefügt
+* Kapitel 08 - ExtLink ergänzt
+* Kapitel 08 - Multiview + diagramm ergänzt/korrigiert
+
