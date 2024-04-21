@@ -6,9 +6,9 @@ Mit Version 4.1 wurde der Zugriff auf die CCU von XML-API auf Homematic Script u
 
 ### Voraussetzungen
 Für die Verwendung von Homehub gelten folgende Vorrausetzungen:
-1. Webserver mit mindestens PHP 8.2 (aktuell 8.3)
+1. Webserver mit mindestens PHP 7.2 (aktuell 8.3)
 2. Module php-xml (mit simplexml) und php-curl müssen installiert und aktiviert sein.
-3. ioBroker adapter simpleapi (https://www.iobroker.net/#de/adapters/adapterref/iobroker.simple-api/README.md), falls auch Geräte/Objekte aus ioBroker genutzt werden sollen
+(3.) Falls auch Geräte/Objekte aus ioBroker genutzt werden sollen, der ioBroker adapter simpleapi (https://www.iobroker.net/#de/adapters/adapterref/iobroker.simple-api/README.md),
 
 ***
 	
