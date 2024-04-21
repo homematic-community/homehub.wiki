@@ -42,7 +42,7 @@ Für andere Distributionen und/oder Webserver wird auf die entsprechende Dokumen
 
 Apache2 wird automatisch mitinstalliert, falls noch nicht vorhanden
 
-Kontrolle der PHP-Version, sollte >= 8.3 anzeigen
+Kontrolle der PHP-Version, sollte >= 7.3 anzeigen
 `php -v`
 
 Module installieren & Neustart
