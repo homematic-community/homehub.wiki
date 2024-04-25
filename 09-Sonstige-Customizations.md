@@ -1,9 +1,16 @@
 ### Stylesheets
 
-Das Aussehen von HomeHub kann mit der Datei assets/css/custom.css angepasst werden.
+Das Aussehen von HomeHub kann mit der Datei custom/css/custom.css angepasst werden.
 
 Das Stylesheet wird nach dem HomeHub Stylesheet aufgerufen.
 Es ist auch möglich, das komplette Design für einen einzelnen Menüeintrag zu verändern. Dazu muss eine HTML Datei für diese Kategorie angelegt werden und im Ordner app/Views/lowercase_category_name.html abgelegt werden.
+
+Einfaches Beispiel: ändern der Farbe für die jeweils aktive Kategorie
+
+     nav>a.selected {
+	 background-image: linear-gradient(to bottom left, darkblue, #292929);
+     }
+
 
 
 ***
