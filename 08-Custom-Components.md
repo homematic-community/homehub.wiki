@@ -360,24 +360,38 @@ Parameter | Inhalt | Hinweise
 ***
 ### Multiview
 
-Anzeige von maximal 5 Werten/Inhalten für verschiedene Geräte/Variablen in einer kombinierten Zeile
+Anzeige von maximal 5 Werten/Inhalten für verschiedene CCU-Geräte oder Variablen in einer kombinierten Zeile
 
-![grafik](https://github.com/homematic-community/homehub/assets/34574073/23db8436-c88a-4f21-94b5-8ea755accc9f)
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/a854e839-a75b-457b-ade8-50de7fe2f670)
 
-Wenn "ise_component" und "ise_datapoint" mit angegeben werden, werden die Formatierungen aus den dateien im Verzeichnis /homehub/components übernommen.
+Wenn "ise_component" und "ise_datapoint" mit angegeben werden, werden die Formatierungen aus den Dateien im Verzeichnis /homehub/components übernommen.
+
+Bei Geräten, die binäre Werte annehmen wie Tür-/Fensterkontakte oder Schalter werden jetzt die Icons angezeigt. Siehe Beispiel unten
+
+Für CCU Variablen entspricht der zu übergebene Typ dem Variablentyp in der CCU wie folgt
+* CCU-Typ Zeichenkette '20':   // Text
+* CCU-Typ Werteliste   '16':   // Value List  <--- nur die Zahl, nicht der Text werden angezeigt!
+* CCU-Typ Zahl          '4':   // Number
+* CCU-Typ Logikwert     '2':   // Yes/No
+
+in der xmlapi/sysvarlist.cgi findet man diesen Wert auch unter Typ.
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/6236926b-cee2-4282-b268-3f284048f9e1)
 
 Einbinden in der custom.json
 
      {
-	"component":"MultiView",
-	"name":"Temperaturen Ist Aussen | WZ | SZ | Bad",
-	"icon":"temp_temperature.png",
-	"ise_id":"9825,18936,18858,19014",
-	"ise_unit":",,", 
-	"ise_component":"HmIP-STHO-A,HmIP-HEATING,HmIP-HEATING,HmIP-HEATING",
-	"ise_datapoint":"ACTUAL_TEMPERATURE,ACTUAL_TEMPERATURE,ACTUAL_TEMPERATURE,ACTUAL_TEMPERATURE",
-	"color":"#FF8800"
-     }
+		"component":"MultiView",
+		"name":"Test Multiview CUxD-Schalter |HmIP-Aktor | TFK | Var | CUxD Thermostat",
+		"icon":"green_dot.png",
+		"ise_id":"19830,23079,11282,19059,13677",
+		"ise_unit":",,,,",
+		"pre_ise_text":"CuxD Schalter 11 ,HmIP-Aktor,T&uumlr,Anwesenheit BT,CUxD Thermostat",
+		"ise_component":"CUX2801,HmIP-PSM-2,HM-Sec-SCo,SysVar,CUX9002",
+		"ise_datapoint":"STATE,STATE,STATE,2,TEMPERATURE",
+		"color":"#EECBAD",
+		"url":"/homehub/?seite=Wohnzimmer"
+      }
 
 
 
@@ -392,11 +406,16 @@ Parameter | Inhalt | Hinweise
 "ise_unit" | "Text" | Optionale 				Angabe einer Einheit für die Werte
 "ise_component" | "name 				der componente" | Optional, 				case sensitiv. Idealerweise der Dateiname der Komponente in 				/homehub/components (ohne das .php)
 "ise_datapoint | "name 				des CCU datenpunktes" | Optional, 				case 				sensitiv. Kann z.B. aus der XML-API Liste statelist.cgi entnommen 				werden
+"url" | "url" | Optional, Sprung auf eine andere Seite
 "ise_datavaluelist" | ? | ?
 
 </dd></dl>
 
-**Bemerkung:** in der HmIP-HEATING.php ist der CCU-Datenpunkt SET_POINT_TEMPERATURE als SET_TEMPERATURE definiert. Somit muß hier auch SET_TEMPERATURE als ise_datapoint angegeben werden und nicht der originalname wie sonst.
+
+**Bemerkung:** 
+in der HmIP-HEATING.php ist der CCU-Datenpunkt SET_POINT_TEMPERATURE als SET_TEMPERATURE definiert. Somit muß hier auch SET_TEMPERATURE als ise_datapoint angegeben werden und nicht der originalname wie sonst.
+Für CUX9002 TEMPERATURE anstatt ACTUAL_TEMPERATURE eintragen.
+
 
 ***
 
