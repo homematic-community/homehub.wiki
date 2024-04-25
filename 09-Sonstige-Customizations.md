@@ -11,6 +11,7 @@ Einfaches Beispiel: ändern der Farbe für die jeweils aktive Kategorie
 	 background-image: linear-gradient(to bottom left, darkblue, #292929);
      }
 
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/16aab412-19a4-48e8-87c1-326518e1e932)
 
 
 ***
