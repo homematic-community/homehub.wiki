@@ -603,6 +603,36 @@ Einbinden in der custom.json
 Eine hilfreiche Seite mit Solar-, Geo- und Photovoltiakdaten
 https://www.sonnenverlauf.de/#/50.9383,6.9586,9/2024.01.29/08:45/1/3
 
+
+***
+
+### Sonnenstand2
+
+Seit April '24 gibt es eine modifierte Version Sonnenstand2, welche Bestandteil des Standard ZIP Packages ist.
+Vorbereitungen auf der CCU Seite wie unter "Sonnenstand beschrieben ist identisch.
+
+Der Unterschied dazu ist, dass die ise_ids jetzt als Parameter in der custom.json übergeben werden. Das editieren der php-Datei entfällt somit
+
+<html>
+</head>
+<body lang="de-DE" link="#000080" vlink="#800000" dir="ltr">
+<dl><dd>
+	
+Parameter | Inhalt | Hinweise
+-- | -- | --
+"ise_id_azimut" | "ise_id" |  
+"ise_id_elevation" | "ise_id_elevation" |  
+</dd></dl>
+
+		{
+       	"component": "Sonnenstand2",
+	        "name": "Sonnenstand neu",
+        	"icon": "weather_sun.png",
+		"color": "#CC0000",
+		"ise_id_azimut":"23760",
+		"ise_id_elevation":"23761"
+        	}
+
 ***
 ### Mondphase
 
@@ -614,6 +644,7 @@ Die Datei Mondphase.php ist nicht Bestandteil der standard Homehub-ZIP Datei und
 Falls nicht schon vorhanden, erstellen von vier CCU Systemvariablen
 
 ![grafik](https://github.com/homematic-community/homehub/assets/34574073/eb8dcdbe-2db6-4063-984e-ebd3deb33e9c)
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/64055fa2-35c9-407a-a5f2-d4e4d418c8bb)
 
 
 Erstellen eines CCU-Programms mit zeitgesteuertem Trigger 1x pro Tag (z.B. um 0:15)
@@ -733,6 +764,40 @@ Einbinden in der custom.json
 
 ***
 
+### Mondphase2
+
+Seit April '24 gibt es eine modifierte Version Mondphase2, welche Bestandteil des Standard ZIP Packages ist.
+Vorbereitungen auf der CCU Seite wie unter "Mondphased beschrieben ist identisch.
+
+Der Unterschied dazu ist, dass die ise_ids jetzt als Parameter in der custom.json übergeben werden. Das editieren der php-Datei entfällt somit
+
+<html>
+</head>
+<body lang="de-DE" link="#000080" vlink="#800000" dir="ltr">
+<dl><dd>
+	
+Parameter | Inhalt | Hinweise
+-- | -- | --
+"ise_id_mondphase" | "ise_id" |  
+"ise_id_mondstand" | "ise_id" |  
+"ise_id_mondtag" | "ise_id" |  
+"ise_id_naechstervollmond" | "ise_id" |  
+</dd></dl>
+
+		{
+       	        "component": "Mondphase2",
+	        "name": "Mond letzte Version",
+        	"icon": "weather_moon_phases_7_half.png",
+		"ise_id_mondphase":"23742",
+		"ise_id_mondstand":"23741",
+		"ise_id_mondtag":"23743",
+		"ise_id_naechstervollmond":"23740",
+		"color": "#CC0000"
+        	}
+
+
+***
+
 ### Sonnenaufuntergang
 
 Homehub bring von Hause aus schon Sonnenauf- und untergangszeiten mit und zeigt diese ober rechts neben der Uhr.
@@ -782,8 +847,40 @@ Einbinden in der custom.json
      "icon": "weather_sunrise.png"
      }
 
+***
+
+### Sonnenaufuntergang2
+
+Seit April '24 gibt es eine modifierte Version Sonnenaufuntergang2, welche Bestandteil des Standard ZIP Packages ist.
+Vorbereitungen auf der CCU Seite wie unter "Sonnenaufuntergang beschrieben ist identisch.
+
+Der Unterschied dazu ist, dass die ise_ids jetzt als Parameter in der custom.json übergeben werden. Das editieren der php-Datei entfällt somit
+
+<html>
+</head>
+<body lang="de-DE" link="#000080" vlink="#800000" dir="ltr">
+<dl><dd>
+	
+Parameter | Inhalt | Hinweise
+-- | -- | --
+"ise_id_sonnenaufgang" | "ise_id" |  
+"ise_id_sonnenuntergang" | "ise_id" |  
+
+</dd></dl>
+
+		{
+	        "component": "Sonnenaufuntergang2",
+        	"name": "Sonne A/U neu",
+	        "icon": "weather_sunrise.png",
+		"color": "#CC0000",
+		"ise_id_sonnenaufgang":"23841",
+		"ise_id_sonnenuntergang":"23842"
+        	}
+
+
 
 ***
+
 ### Webcam
 
 **Ungetestet, WIP**
