@@ -100,4 +100,6 @@ Dazu braucht man jetzt nur den eigenen Namen seines Homehub’s anwählen.
 Mit dem Update vom 24.3.24 kann der Name dieser Kategorie in categories.json beliebig sein. 
 Die Funktion springt immer auf die erste Seite, die in categories.json definiert ist. Standard: "Home"
 
-![grafik](https://github.com/homematic-community/homehub/assets/34574073/eb493e5c-a68e-4bf8-8e6c-6c37ecbd1093)
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/dffb0fd9-c669-465c-9046-bc7d4c0e89b3)
+
+
