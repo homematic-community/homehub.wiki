@@ -26,24 +26,24 @@ Die letzte version im PDF-Format ist hier zu finden [Homematic-Forum](https://ho
 
 ### **Changelog:**
 
------------------------------
-25.04.2024
-Kapitel 05 Home-Funktion aktualisiert
-Kapitel 08 Multiview aktualisiert (Icons für Geräte)
-Kapitel 08 Mondphase korrigiert, 
-Kapitel 08 Sonnenstand2+Mondphase2+Sonnenaufuntergang2 hinzugefügt
-Kapitel 09 Beispiel custom.css hinzugefügt
-Kapitel 10 Umlaute & Sonderzeichen ergänzt
------------------------------
-17.04.2024
+
+**25.04.2024**
+* Kapitel 05 Home-Funktion aktualisiert
+* Kapitel 08 Multiview aktualisiert (Icons für Geräte)
+* Kapitel 08 Mondphase korrigiert, 
+* Kapitel 08 Sonnenstand2+Mondphase2+Sonnenaufuntergang2 hinzugefügt
+* Kapitel 09 Beispiel custom.css hinzugefügt
+* Kapitel 10 Umlaute & Sonderzeichen ergänzt
+
+**17.04.2024**
 * Kapitel 01 - JSON check hinzugefügt
 * Kapitel 05 - alt. Weg für Unterkategorien
 * Kapitel 06 - FALMOT hinzugefügt
 * Kapitel 06 - HM-OU-LED16 hierhin verschoben, allgem. Beispiele hinzugefügt
 * Kapitel 08 - ExtLink ergänzt
 * Kapitel 08 - Multiview + diagramm ergänzt/korrigiert
------------------------------
-16.04.2024 
+
+**16.04.2024** 
 - initial commit
 
 
