@@ -94,7 +94,7 @@ Hiermit kann man gegenüber der obigen Version noch einen separaten Anzeigenamen
 
 ***
 ### Home-Funktion
-Mit Hoemhub 4.1 wurde auch eine neue „Home“-Funktion eingeführt. Diese ist standardmäßig aktiv.
+Mit Homehub 4.1 wurde auch eine neue „Home“-Funktion eingeführt. Diese ist standardmäßig aktiv.
 Dazu braucht man jetzt nur den eigenen Namen seines Homehub’s anwählen.
 
 Mit dem Update vom 24.3.24 kann der Name dieser Kategorie in categories.json beliebig sein. 
