@@ -13,8 +13,11 @@ Ein Editor im UTF-8 Format sollte verwendet werden.
 
 ### Umlaute & Sonderzeichen
 
-In der CCU sollte die Verwendung von Umlauten und Sonderzeichen bei der Namensvergabe von Geräten, Systemvariablen oder Programme generell vermieden werden.
-In HomeHub führt die direkte Verwendung von z.B. Umlauten im Parameter „name“ zu einer leeren Seite im UI
+In der CCU sollte die Verwendung von Umlauten und Sonderzeichen bei der Namensvergabe von Geräten, Systemvariablen oder Programmen generell vermieden werden.
+In HomeHub kann die direkte Verwendung von z.B. Umlauten im Parameter „name“ zu einer leeren Seite im UI führen, insbesondere, wenn der Editor nicht im UTF-8 Format arbeitet.
+Dann sind alle Seiten leer, und selbst der JSON check unter https://jsonformatter.curiousconcept.com/ zeigt diesen Fehler **nicht** an!
+
+Man kann Umlaute aber auch durchgehen nutzen
 
 Umlaute können:
 * in Parameter wie „name“ in Unicode, oder
