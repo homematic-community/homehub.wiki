@@ -4,6 +4,8 @@
 Falls man also Namen in der CCU ändern sollte, kann das auch die Notwendigkeit einer entsprechenden Anpassung in Homehub nach sich ziehen.
 Doppelte Namensvergabe sollte auch hier nicht erfolgen.
 
+**(siehe auch Hinweise in Kapitel 10)**
+
 HM Geräte/Variablen in die eigenen Seiten (categories) einbinden.
 
 Geräte werden hier den in der categories.json definierten (Unter-)Kategorien zugeordnet. Ein Block für eine (Unter-)Kategorie beginnt mit deren Namen und wird in eckige Klammern ([ ... ],) gesetzt.
