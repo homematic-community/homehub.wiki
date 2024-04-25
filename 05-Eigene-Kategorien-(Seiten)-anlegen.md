@@ -2,6 +2,8 @@
 
 Die Navigationsleiste wird in der Datei /config/categories.json konfiguriert. Es können Unterkategorien definiert werden.
 
+**(siehe auch Hinweise in Kapitel 10)**
+
 Bei der Namensvergabe sollte darauf geachtet werden, dass man nicht schon existierende Namen von Geräten, CCU- Variablen, Default-Kategorien (wie unter 3.1.3 gelistet) verwendet. Ggfls. kann z.B. ein Leerzeichen an das Ende gesetzt werden.
 
     {
