@@ -96,6 +96,8 @@ Hiermit kann man gegenüber der obigen Version noch einen separaten Anzeigenamen
 ### Home-Funktion
 Mit Hoemhub 4.1 wurde auch eine neue „Home“-Funktion eingeführt. Diese ist standardmäßig aktiv.
 Dazu braucht man jetzt nur den eigenen Namen seines Homehub’s anwählen.
-Eine Kategorie „Home“ muß existieren. Diese wird beim ersten Start automatisch miterzeugt.
-Hat man diese gelöscht oder den Namen geändert, wird eine leere Seite angezeigt.
+
+Mit dem Update vom 24.3.24 kann der Name dieser Kategorie in categories.json beliebig sein. 
+Die Funktion springt immer auf die erste Seite, die in categories.json definiert ist. Standard: "Home"
+
 ![grafik](https://github.com/homematic-community/homehub/assets/34574073/eb493e5c-a68e-4bf8-8e6c-6c37ecbd1093)
