@@ -134,7 +134,7 @@ Einbinden in der custom.json
 	
 Parameter | Inhalt | Hinweise
 -- | -- | --
-"ise_id" | "ise-id" | URL 				zur mp3-Stream Datei
+"ise_id" | "ise-id" | eine oder mehrere ise_ids durch ; getrennt 
 "collect" | "Zahl" | Entspricht 				Minuten, wo Zustand der ise-id geloggt wird
 "history" | "Zahl" | Anzahl 				der Werte, die in der CSV gespeichert werden
 "legend" | "text1;text2; 				… ;text5" | Texte, 				die in der legende angezeigt werden
@@ -146,6 +146,11 @@ Parameter | Inhalt | Hinweise
 * Werte werden in einer csv-Datei in /VerzeichnisDesWebservers/homehub/cache abgelegt (z.B. diagramm_19465_20.csv)
 * Ein Klick auf den Namen in der Homehub UI öffnet einen Speichern-Dialog für die CSV-Datei
 * wenn das Diagramm angezeigt wird, aber noch keine Daten, mal mit der Frau reden, mit dem Hund um die Ecke gehen oder was anderes schönes machen - dann sollte was drin sein.
+
+
+Programm um mehrere ise_ids in einer Systemvariable speichern. Die ise_id der Systemvariable kann dann für die Diagramme verwendet werden.
+`dom.GetObject("sv_temperatur_og").State(dom.GetObject(32651).Value()#";"#dom.GetObject(34912).Value()#";"#dom.GetObject(32763).Value()#";"#dom.GetObject(32394).Value());`
+
 
 ***
 ### ExtLink
