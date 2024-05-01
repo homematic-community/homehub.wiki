@@ -149,11 +149,8 @@ Parameter | Inhalt | Hinweise
 
 
 Programm um mehrere ise_ids in einer Systemvariable speichern. Die ise_id der Systemvariable kann dann für die Diagramme verwendet werden.
+`dom.GetObject("sv_temperatur_og").State(dom.GetObject(32651).Value()#";"#dom.GetObject(34912).Value()#";"#dom.GetObject(32763).Value()#";"#dom.GetObject(32394).Value());`
 
-     dom.GetObject("sv_temperatur_og").State(dom.GetObject(32651).Value()#";
-    "#dom.GetObject(34912).Value()#";
-    "#dom.GetObject(32763).Value()#";
-    "#dom.GetObject(32394).Value());
 
 ***
 ### ExtLink
