@@ -321,7 +321,10 @@ Parameter | Inhalt | Hinweise
 
 </dd></dl>
 
+**Hinweis:** Falls dieser Iframe in einer Unterkategorie eingebunden ist (z.B. Hauptkategorie Erdgeschoss, Unterkategorie Wohnzimmer) dann funktioniert % nicht wie gewünscht. Dort dann Pixel (px) verwenden.
+
 ***
+
 ### Meteoblue
 
 Funktionales Wetter-Widget, eingebunden über ein Iframe.
