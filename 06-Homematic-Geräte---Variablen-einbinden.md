@@ -11,6 +11,7 @@ HM Geräte/Variablen in die eigenen Seiten (categories) einbinden.
 Geräte werden hier den in der categories.json definierten (Unter-)Kategorien zugeordnet. Ein Block für eine (Unter-)Kategorie beginnt mit deren Namen und wird in eckige Klammern ([ ... ],) gesetzt.
 
 Das Anlegen und die Zuordnung erfolgt in der /homehub/config/**custom.json**
+Hier als Beispiel für die in der categories.json definierten Kategorie "WZ Heizung/Klima"
 
     "WZ Heizung/Klima":[
     {
@@ -183,6 +184,56 @@ Einbindung in custom.json
 
 
 ***
+
+### (virtuelle) Taster
+
+Mit Version 4.1.2 kann man jetzt über den Parameter "label" für bestimmte Taster definiert werden, ob nur der Buttom für den kurzen, den langen, oder beide angezeigt wird/werden. 
+Die Bezeichnung der Buttons können jetzt auch individuell festgelegt werden. 
+
+Möglich ist dies für 
+* CUX2801 (Taster)
+* HM-RCV-50
+* HMW-RCV-50
+* HmIP-RCV-50
+
+Beispiele für einen CUxD-System-Exec-Taster
+
+      {
+      "name":"CUxD.Exec.Taster:15",
+      "icon":"ccu.png",
+      "display_name":"CUxD Exec Taster 15 - alt",
+      "showtime":"true"
+      },
+      
+      {
+      "name":"CUxD.Exec.Taster:15",
+      "icon":"ccu.png",
+      "display_name":"CUxD Taster nur kurz",
+      "label":"SF-k,",
+      "showtime":"true"
+      },
+      
+      {
+      "name":"CUxD.Exec.Taster:15",
+      "icon":"ccu.png",
+      "display_name":"CUxD Taster nur lang",
+      "label":",SF-l",
+      "showtime":"true"
+      },
+      
+      {
+      "name":"CUxD.Exec.Taster:15",
+      "icon":"ccu.png",
+      "display_name":"CUxD Taster beides",
+      "label":"SF-k,SF-l",
+      "showtime":"true"
+      },
+
+![grafik](https://github.com/homematic-community/homehub/assets/34574073/e6695d0c-31d9-4b26-a460-38cd483d247d)
+
+
+***
+
 
 ### FALMOT einbinden
 
