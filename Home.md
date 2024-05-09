@@ -26,6 +26,10 @@ Die letzte version im PDF-Format ist hier zu finden [Homematic-Forum](https://ho
 
 ### **Changelog:**
 
+**09.05.2024**
+* Kapitel 04 neu: Nutzen von RemoteScript über HTTPS
+* Kapitel 06 neu: (virtuelle) Taster parametrieren
+
 
 **25.04.2024**
 * Kapitel 05 Home-Funktion aktualisiert
