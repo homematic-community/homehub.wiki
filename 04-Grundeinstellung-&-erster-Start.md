@@ -9,6 +9,12 @@ Vor dem ersten Start muß die /homehub/config/config.php editiert werden, wo die
 * $viewport = 'device-width' oder '#pixel' (optional) - Empfehlung: device-width
 * $responsive = true/false  bei true muss $viewport auf 'device-width' stehen 
 
+Ab 4.1.2 - bei Nutzung von HTTPS, folgende Variablen setzten - ansonsten leer lassen
+$ccu_user = "";  // in die Anführungsstriche den Benutzernamen
+$ccu_pass = "";  // in die Anführungsstriche das dazugehörige Kennwort
+// $ccu_https = true;  // HTTPS für die Verbindung zur CCU nutzen -> Einkommentieren wenn notwendig
+
+Ref.: [Forum](https://homematic-forum.de/forum/viewtopic.php?f=41&t=82105&start=110#p803853)
 ***
 
 ### Erster Start & Geräteimport
