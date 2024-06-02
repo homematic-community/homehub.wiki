@@ -6,22 +6,17 @@ Falls man also in der json-Syntax noch nicht so erfahren ist, empfiehlt es sich,
 Die Suche nach solchen Fehlern in größeren Blöcken kann mitunter ziemlich zeitraubend werden.
 Eine gute Hilfe ist z.B. diese Seite https://jsonformatter.curiousconcept.com/
 
-Ein Editor im UTF-8 Format sollte verwendet werden.
-
+**Wichtig::** zum editieren von HH-Dateien sollte der Editor im UTF-8 Format arbeiten. Sonst gibt es Probleme (leere Seiten, etc.) z.B. beim Verwenden von Sonderzeichen. 
 
 ***
 
 ### Umlaute & Sonderzeichen
 
 In der CCU sollte die Verwendung von Umlauten und Sonderzeichen bei der Namensvergabe von Geräten, Systemvariablen oder Programmen generell vermieden werden.
-In HomeHub kann die direkte Verwendung von z.B. Umlauten im Parameter „name“ zu einer leeren Seite im UI führen, insbesondere, wenn der Editor nicht im UTF-8 Format arbeitet.
+In HomeHub kann die direkte Verwendung von z.B. Umlauten im Parameter „name“ zu einer leeren Seite im UI führen, **insbesondere, wenn der Editor nicht im UTF-8 Format arbeitet**.
 Dann sind alle Seiten leer, und selbst der JSON check unter https://jsonformatter.curiousconcept.com/ zeigt diesen Fehler **nicht** an!
 
-Man kann Umlaute aber auch durchgehen nutzen
-
-Umlaute können:
-* in Parameter wie „name“ in Unicode, oder
-* in url’s HTML – kodiert eingefügt werden (ohne das Semikolon)
+Man kann Umlaute aber auch HTML – kodiert einfügen (ohne die Hoch-Komatas)
 
 Beispiele:
 
@@ -32,18 +27,18 @@ Beispiele:
 	
 Zeichen | Beschreibung | Name 				in HTML | Unicode
 -- | -- | -- | --
-Ä | Deutscher Umlaut Ä | &Auml; | &#196;
-ä | Deutscher Umlaut ä | &auml; | &#228;
-Ü | Deutscher Umlaut Ü | &Uuml; | &#220;
-ü | Deutscher Umlaut ü | &uuml; | &#252;
-Ö | Deutscher Umlaut Ö | &Ouml; | &#214;
-ö | Deutscher Umlaut ö | &ouml; | &#246;
-ß | Scharfes S | &szlig; | &#223;
+Ä | Deutscher Umlaut Ä | '&Auml' | &#196;
+ä | Deutscher Umlaut ä | '&auml' | &#228;
+Ü | Deutscher Umlaut Ü | '&Uuml' | &#220;
+ü | Deutscher Umlaut ü | '&uuml' | &#252;
+Ö | Deutscher Umlaut Ö | '&Ouml' | &#214;
+ö | Deutscher Umlaut ö | '&ouml' | &#246;
+ß | Scharfes S | '&szlig' | &#223;
 
 
 </dd></dl>
 
-Quellen: 
+Diese und weitere Sonderzeichen: 
 
 [html-php.de](https://html-php.de/index.php?seite=h_zeichen)
 
@@ -68,7 +63,17 @@ Geräte: interface.php?devicelist.cgi
 ***
 
 ### Neue / fehlende Geräte
+Falls es sich um ein Gerät handelt, dass es schon gibt, nur einen Update seitens EQ3 erfahren hat (damit auch eine andere Bezeichnung), kann wie folgt vorgegangen werden.
 
-Falls man nicht selber Hand anlegen kann, einfach freundlich im Homehub-Thread im HM-Forum fragen
+Beispiel: HmIP-BBL vorhanden, HmIP-BBL-2 noch nicht
+
+* Die "HmIP-BBL.php" im Verzeichnis /components/ kopieren und als "HmIP-BBL-2.php" speichern. 
+* In dieser Datei den Funktionsnamen "HmIP_BBL($component)" durch "HmIP_BBL_2($component)" ersetzen (**UTF-8 Editor verwenden**).
+* Im Ordner /js/ die "script.js.php" noch anpassen. Im Bereich "components" die Zeile mit "case 'HmIP-BBL':" kopieren und als "case 'HmIP-BBL-2':" darunter einfügen. 
+* Fertig.
+
+Siehe auch [Forum hier ff](https://homematic-forum.de/forum/viewtopic.php?f=41&t=82105&start=150#p805057)
+ 
+Falls man nicht selber Hand anlegen kann oder möchte: einfach im Homehub-Thread im HM-Forum freundlich fragen. Besonders bei ganz neuen Geräten
 
 
