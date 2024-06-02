@@ -2,6 +2,8 @@
 
 Vor dem ersten Start muß die /homehub/config/config.php editiert werden, wo die globalen Basis-Parameter für Homehub vorgenommen werden.
 
+**Hinweis:** zum editieren von HH-Dateien sollte der Editor im UTF-8 Format arbeiten. Sonst gibt es Probleme (leere Seiten, etc.) z.B. beim Verwenden von Sonderzeichen. Siehe auch Kapitel 10 T&T
+
 * $homematicIp = 'IPderCCU' oder 'DNS Name der CCU'  (mandatory)
 * $title = 'beliebiger Name' (optional) – wird in der GUI Oben angezeigt
 * $latitude und $longitude (optional) – für korrekte Bestimmung des Sonnenauf-/ untergangs
