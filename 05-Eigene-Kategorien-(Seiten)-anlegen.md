@@ -2,7 +2,8 @@
 
 Die Navigationsleiste wird in der Datei /config/categories.json konfiguriert. Es können Unterkategorien definiert werden.
 
-**(siehe auch Hinweise in Kapitel 10)**
+**Hinweis:** zum editieren von HH-Dateien sollte der Editor im UTF-8 Format arbeiten. Sonst gibt es Probleme (leere Seiten, etc.) z.B. beim Verwenden von Sonderzeichen. Siehe auch Kapitel 10 T&T
+
 
 Bei der Namensvergabe sollte darauf geachtet werden, dass man nicht schon existierende Namen von Geräten, CCU- Variablen, Default-Kategorien (wie unter 3.1.3 gelistet) verwendet. Ggfls. kann z.B. ein Leerzeichen an das Ende gesetzt werden.
 
@@ -91,8 +92,6 @@ Hiermit kann man gegenüber der obigen Version noch einen separaten Anzeigenamen
            :
            :
 
-
-**Hinweis:** Editor mit UTF-8 encoding verwenden	 </font>
 
 ***
 ### Home-Funktion
