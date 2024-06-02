@@ -26,6 +26,12 @@ Die letzte version im PDF-Format ist hier zu finden [Homematic-Forum](https://ho
 
 ### **Changelog:**
 
+**02.06.2024**
+* Kapitel 02 Installation Voraussetzungen - add: CCU Firewall Einstellungen
+* Kapitel 10 Umlaute & Sonderzeichen - UTF-8 Hinweis, Tabelle korrigiert
+* Kapitel 10 Neue / fehlende Geräte - Vorgehen für z.B. Geräte-Updates
+* Kapitel 2,4,5,10 - Hinweise bzgl Editor und  UTF-8 Format
+
 **09.05.2024**
 * Kapitel 04 neu: Nutzen von RemoteScript über HTTPS
 * Kapitel 06 neu: (virtuelle) Taster parametrieren
