@@ -1,16 +1,17 @@
 ### Allgemeines Einbinden
 
-**Hinweis:** Geräte/Variablen/etc. der CCU werden über ihren Namen und nicht über ihre ID eingebunden.
-Falls man also Namen in der CCU ändern sollte, kann das auch die Notwendigkeit einer entsprechenden Anpassung in Homehub nach sich ziehen.
-Doppelte Namensvergabe sollte auch hier nicht erfolgen.
-
-**(siehe auch Hinweise in Kapitel 10)**
-
 HM Geräte/Variablen in die eigenen Seiten (categories) einbinden.
 
 Geräte werden hier den in der categories.json definierten (Unter-)Kategorien zugeordnet. Ein Block für eine (Unter-)Kategorie beginnt mit deren Namen und wird in eckige Klammern ([ ... ],) gesetzt.
 
 Das Anlegen und die Zuordnung erfolgt in der /homehub/config/**custom.json**
+
+**Hinweis 1:** Geräte/Variablen/etc. der CCU werden über ihren Namen und nicht über ihre ID eingebunden.
+Falls man also Namen in der CCU ändern sollte, kann das auch die Notwendigkeit einer entsprechenden Anpassung in Homehub nach sich ziehen.
+Doppelte Namensvergabe sollte auch hier nicht erfolgen.
+
+**Hinweis 2:** zum editieren von HH-Dateien sollte der Editor im UTF-8 Format arbeiten. Sonst gibt es Probleme (leere Seiten, etc.) z.B. beim Verwenden von Sonderzeichen. Siehe auch Kapitel 10 T&T
+
 Hier als Beispiel für die in der categories.json definierten Kategorie "WZ Heizung/Klima"
 
     "WZ Heizung/Klima":[
