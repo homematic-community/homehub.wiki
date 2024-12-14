@@ -232,9 +232,8 @@ Es existieren 2 Versionen.
 **Vorbereitung:**
 
 * Fritzbox Benutzer anlegen
-* Berechtigungen setzen unter "Heimnetz" - "Netzwerk" - "Netzwerkeinstellungen": 
+* PHP iconv muss installiert sein.
 
-![grafik](https://github.com/homematic-community/homehub/assets/34574073/75908169-c663-4265-8616-cceaa1529bd8)
 
 **Option 1:** "Fritzbox" : ursprüngliche Version von slice
 Einrichtung siehe https://homematic-forum.de/forum/viewtopic.php?f=41&t=76034&start=10#p741718
