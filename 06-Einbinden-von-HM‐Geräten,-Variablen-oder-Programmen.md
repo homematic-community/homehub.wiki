@@ -89,8 +89,8 @@ Parameter | Inhalt/Zustände | Anwendung 				& Hinweise
 "display_name" | "beliebig" | Angezeigter 				Name
 "append_divider" | "true 				\| false" | Schmaler 				Spacer unter diesem Eintrag
 "operate" | "true 				\| false" | Steuern 				der Bedienbarkeit von CCU Variablen, default=true
-‍‍‍"indicator" | siehe 				3.4.2.1 | Siehe 				3.4.2.1
-‍‍‍"color" | "HEX-Wert" | Farbe 				des Farbindikatorks links in der Zeile.  Experte: 				in der PHP Datei von dem Gerätetyp den "color" Wert 				ändern, wirkt global!
+‍‍‍"indicator" | siehe 				3.4.2.1 | Farbindikator setzten/ausblenden
+‍‍‍"color" | "HEX-Wert" | Farbe 				des Farbindikators links in der Zeile.  Experte: 				in der PHP Datei von dem Gerätetyp den "color" Wert 				ändern, wirkt global!
 ‍‍‍"Label" | "beliebig" | Nur 				für CCU-Programme, ändert Bezeichnung des Buttoms
 ‍"showtime" | "true 				\| false" | Nur 				bestimmte Geräte, siehe 3.4.2.2
 ‍"showstate" | "true 				\| false" | für CCU-Programme zur Visualisierung und schalten von Bedienbarkeit
@@ -272,4 +272,18 @@ Einbinden in der custom.json
      }
 
 Siehe auch https://homematic-forum.de/forum/viewtopic.php?f=41&t=79208&start=310#p798181
+
+### Indikator und Bedienung für CCU-Programme
+
+Mit dem Parameter "showstate" kann man anzeigen lassen, ob ein CCU-Programm aktiv/inaktiv ist. 
+Per klick auf das grüne/rote Icon wird der Status des Programms geändert.
+
+![2024-07-13 18_06_08-sCHappert](https://github.com/user-attachments/assets/8b97ef43-8d07-4f45-bfb9-64bfec0dfd75)
+
+Ob der Status änderbar ist, kann für jedes Programm in der CCU über "bedienbar" konfiguriert werden.
+![2024-07-13 18_10_17-HomeMatic WebUI](https://github.com/user-attachments/assets/08966be9-eef6-4a87-ae37-14f6b1cc84b4)
+
+
+
+
 
