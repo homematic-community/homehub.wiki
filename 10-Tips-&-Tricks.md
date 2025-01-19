@@ -55,15 +55,22 @@ http://www.sonderzeichen.de/Latein-1/Unicode-00DC.html
 
 ### ISE-IDs
 
-Diese werden an verschiedener Stelle gebraucht. Möglichkeiten, diese für das jeweilige Gerät/Systemvariablezu finden sind:
-* im homehub-Verzeichnis:
+Diese werden an verschiedener Stelle gebraucht. Möglichkeiten, diese für das jeweilige Gerät/Systemvariable zu finden sind:
 
-Status: interface.php?statelist.cgi
-Systemvariablen: interface.php?sysvarlist.cgi
-Geräte: interface.php?devicelist.cgi
-	 Beispiel http://[IP-des-Homehub-Werbserber]/homehub/interface.php?sysvarlist.cgi
-* ioBroker – Objekte - hm-rega.0 – ID
-* SDV von Black
+- im homehub-Verzeichnis:
+
+     Stati: interface.php?statelist.cgi
+
+     Systemvariablen: interface.php?sysvarlist.cgi
+
+     Geräte: interface.php?devicelist.cgi
+    
+     Beispiel http://[IP-des-Homehub-Werbserber]/homehub/interface.php?sysvarlist.cgi
+
+
+- ioBroker – Objekte - hm-rega.0 – ID
+
+- SDV von Black
 
 
 ***
