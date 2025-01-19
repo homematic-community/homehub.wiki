@@ -139,10 +139,10 @@ Einbinden in der custom.json
 	
 Parameter | Inhalt | Hinweise
 -- | -- | --
-"ise_id" | "ise-id" | eine oder mehrere ise_ids durch ; getrennt 
+"ise_id" | "ise-id" | ise-id des Wertes oder CCU-Systemvariable bei Mehrfach-Grafik 
 "collect" | "Zahl" | Entspricht 				Minuten, wo Zustand der ise-id geloggt wird
 "history" | "Zahl" | Anzahl 				der Werte, die in der CSV gespeichert werden
-"legend" | "text1;text2; 				… ;text5" | Texte, 				die in der legende angezeigt werden
+"legend" | "text1;text2; 				… ;text5" | Text(e), die in der Legende angezeigt werden, duch ; getrennt
 
 
 </dd></dl>
@@ -152,9 +152,28 @@ Parameter | Inhalt | Hinweise
 * Ein Klick auf den Namen in der Homehub UI öffnet einen Speichern-Dialog für die CSV-Datei
 * wenn das Diagramm angezeigt wird, aber noch keine Daten, mal mit der Frau reden, mit dem Hund um die Ecke gehen oder was anderes schönes machen - dann sollte was drin sein.
 
+**Option 2** - Mehrfach
 
-Programm um mehrere ise_ids in einer Systemvariable speichern. Die ise_id der Systemvariable kann dann für die Diagramme verwendet werden.
-`dom.GetObject("sv_temperatur_og").State(dom.GetObject(32651).Value()#";"#dom.GetObject(34912).Value()#";"#dom.GetObject(32763).Value()#";"#dom.GetObject(32394).Value());`
+Beispiel:
+Skript um mehrere ise_ids in einer Systemvariable (hier: sv_temperatur_og)zu speichern. Die ise_id dieser Systemvariablen kann dann für die Diagramme verwendet werden.
+```
+!Eltern - Leo - Tom - Bad
+dom.GetObject("sv_temperatur_og").State(dom.GetObject(32651).Value()#";"#dom.GetObject(34912).Value()#";"#dom.GetObject(32763).Value()#";"#dom.GetObject(32394).Value());
+```
+custom.json
+```
+{
+	"component":"diagramm",
+	"name":"Temperatur OG",
+	"icon":"time_graph.svg",
+	"ise_id":"54519",
+	"history":"100",
+	"collect":"10",
+	"legend":"Eltern;Leo;Tom;Bad"
+},
+```
+
+![2025-01-19 08_25_31-Window-1](https://github.com/user-attachments/assets/ebe77227-efb0-4fc2-9660-6bc6d2f7f0c7)
 
 
 ***
