@@ -33,6 +33,7 @@ Die letzte version im PDF-Format ist hier zu finden [Homematic-Forum](https://ho
 * Kapitel 06 Einbinden von HM‐Geräten - Korrekturen, Neu: Parameter "showstate" für Programme
 * Kapitel 07 ioBroker Integration - neues Eingabefeld für Modus "text"
 * Kapitel 08 Custom Components - Abfallkalender - Hinweis zum Jahreswechsel
+* Kapitel 08 Custom Components - Diagramm Korrekturen/Ergänzung
 * Kapitel 10 Tips & Tricks - Ergänzung für fehlende Geräte
 * Kapitel 10 Tips & Tricks - Hinweis Port Forwarding
 
