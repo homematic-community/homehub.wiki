@@ -41,9 +41,15 @@ Die Zuordnung in die Kategorien wird über die /homehub/config/mapping.json gest
 Welche HM/HmIP-Geräte unterstützt werden, sieht man am besten, wenn man im Verzeichnis /components schaut.
 
 - neu aufgenommen:
-      [CUX2804](https://homematic-forum.de/forum/viewtopic.php?p=813645#p813645)
-      [CUX2802](https://homematic-forum.de/forum/viewtopic.php?p=824115#p824016)
-      [CUX2801](https://homematic-forum.de/forum/viewtopic.php?p=824115#p824011)   [Dimmer (RGBW) in CuX2801 eingepflegt
-      [HM-Sen-LI-O](https://homematic-forum.de/forum/viewtopic.php?p=813645#p813645)
+[CUX2804](https://homematic-forum.de/forum/viewtopic.php?p=813645#p813645)
+
+[CUX2802](https://homematic-forum.de/forum/viewtopic.php?p=824115#p824016)
+
+[CUX2801](https://homematic-forum.de/forum/viewtopic.php?p=824115#p824011)   Dimmer (RGBW) in CuX2801 eingepflegt
+
+[HM-Sen-LI-O](https://homematic-forum.de/forum/viewtopic.php?p=813645#p813645)
+
+[HmIP-ASIR-2, HmIP-ASIR, HmIP-ASIR-O](https://homematic-forum.de/forum/viewtopic.php?f=41&t=82105&start=190#p809513)
+
 
 Bei fehlenden Geräten siehe hier [Neue / fehlende Geräte](https://github.com/homematic-community/homehub/wiki/10-Tips-&-Tricks#neue--fehlende-ger%C3%A4te)
