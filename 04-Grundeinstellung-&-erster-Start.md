@@ -45,3 +45,4 @@ Welche HM/HmIP-Geräte unterstützt werden, sieht man am besten, wenn man im Ver
       [CUX2802](https://homematic-forum.de/forum/viewtopic.php?p=824115#p824016)
       [HM-Sen-LI-O](https://homematic-forum.de/forum/viewtopic.php?p=813645#p813645)
 
+Bei fehlenden Geräten siehe hier [Neue / fehlende Geräte](https://github.com/homematic-community/homehub/wiki/10-Tips-&-Tricks#neue--fehlende-ger%C3%A4te)
