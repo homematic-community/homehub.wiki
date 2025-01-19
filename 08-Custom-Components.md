@@ -51,6 +51,10 @@ Parameter | Inhalt | Hinweise
 
 **Hinweis:** Sollten nach upload der eigenen ics-Datei noch Einträge aus der vorinstallierten abfallkalender.ics erscheinen, mal die Datei abfallkalender.cache im Verzeichnis /VerzeichnisDesWebservers/homehub/cache löschen und Cache löschen (strg+F5).
 
+**Hinweis 2 zum Jahreswechsel:** lädt man schon vor dem 1.1. eine neue .ics Datei hoch, wird ab dem 1.1. der unten gezeigte Hinweis angezeigt - auch wenn die Termine alle im neuen jahr liegen. Einfach das Dateidatum auf das neue Jahr bringen (z.B. öffnen, kleine Änderung, abspeichern). Dann verschwindet der wieder.
+![grafik](https://github.com/user-attachments/assets/f7947acc-0da7-4bd8-a6c5-3dc661980b14)
+
+
 ***
 ### Audio
 
