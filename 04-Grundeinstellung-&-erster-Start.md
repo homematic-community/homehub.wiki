@@ -5,6 +5,10 @@ Vor dem ersten Start muß die /homehub/config/config.php editiert werden, wo die
 **Hinweis:** zum editieren von HH-Dateien sollte der Editor im UTF-8 Format arbeiten. Sonst gibt es Probleme (leere Seiten, etc.) z.B. beim Verwenden von Sonderzeichen. Siehe auch Kapitel 10 T&T
 
 * $homematicIp = 'IPderCCU' oder 'DNS Name der CCU'  (mandatory)
+* $ccu_user = "";  // in die Anführungsstriche den Benutzernamen, für HTTPS-Zugriff auf CCU
+* $ccu_pass = "";  // in die Anführungsstriche das dazugehörige Kennwort, für HTTPS-Zugriff auf CCU
+* // $ccu_https = true;  // HTTPS für die Verbindung zur CCU nutzen -> Einkommentieren wenn notwendig
+
 * $title = 'beliebiger Name' (optional) – wird in der GUI Oben angezeigt
 * $latitude und $longitude (optional) – für korrekte Bestimmung des Sonnenauf-/ untergangs
 * $navi_fix = true/false (optional) – einfrieren der Menüleiste links, nur sinnvoll, wenn man nicht mehr Menüeinträge hat, als auf der Seite angezeigt werden kann.
