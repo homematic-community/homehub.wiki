@@ -74,6 +74,9 @@ für "unit": für z.B. Farbtemperatur kann der notwendige Wertebereich, um den v
      }
 ![grafik](https://github.com/homematic-community/homehub/assets/34574073/5423f86e-3b6e-4417-9131-09a2eaa0d429)
 
+Hinweis: nach klicken auf den Namen erscheint ein Eingabefenster mit dem man in ioBroker beschreibbare Werte setzen kann. 
+[Beispiel-Anwendung](https://homematic-forum.de/forum/viewtopic.php?p=808037#p808203)
+
 **4. Modus = "text": Linux-Adapter Batterie Ladezustand
 
      {
