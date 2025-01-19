@@ -76,4 +76,6 @@ Siehe auch [Forum hier ff](https://homematic-forum.de/forum/viewtopic.php?f=41&t
  
 Falls man nicht selber Hand anlegen kann oder möchte: einfach im Homehub-Thread im HM-Forum freundlich fragen. Besonders bei ganz neuen Geräten
 
+..und nicht vergessen: falls man selber hand anlegt, bitte über einen pull request, Github issue oder dem Forum teilen - Danke!
+
 
