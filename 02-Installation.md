@@ -88,6 +88,39 @@ Vorgehen:
 4. Aufruf HomeHub erfolgt dann immer mit IPdesWebservers/homehub:**neuerPort**/homehub
 
 ***
+### Docker Integration 
+
+von etofi
+
+
+```
+docker run \
+-d \
+--name=HomeHub \
+--restart unless-stopped \
+-p 8080:80 \
+-e TZ=Europe/Berlin \
+-v /FOLDER/OF/YOUR/CONFIG:/htdocs/config \
+ghcr.io/homematic-community/homehub:master
+```
+
+Verfügbare Parameter im Detail:
+
+| Parameter | Optional | Beispiel | Erklärung |
+| ---- | --- | --- | --- |
+| `TIMEZONE` | yes | Europe/Berlin | Timezone im Container |
+| `-p` | no | 80:8080 | Zuweisung des Apache2 Port innerhalb dieses Containers auf den Docker-Host Port (Bridge Mode). Mit dieser Konfiguration kann HomeHub dann über Port 8080 des Docker-Hosts erreicht werden, z. B. 192.168.178.100:8080|
+
+Volumes:
+
+| Volume | Erklärung |
+| ---- | --- |
+| `/FOLDER/OF/YOUR/CONFIG` | Das Verzeichnis /htdocs/config, in dem die HomeHub-Einstellungen gespeichert werden sollen. Dieser Ordner befindet sich auf dem PC, auf dem Docker ausgeführt wird und die Dateien aus dem Verzeichnis config werden dort abgelegt. Sie werden dann automatisch an die HomeHub-Docker-Instanz weitergeleitet. |
+
+
+
+
+***
 
 ### Neuinstallation auf Synology
 
