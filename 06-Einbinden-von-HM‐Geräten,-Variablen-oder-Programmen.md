@@ -93,7 +93,7 @@ Parameter | Inhalt/Zustände | Anwendung 				& Hinweise
 ‍‍‍"color" | "HEX-Wert" | Farbe 				des Farbindikatorks links in der Zeile.  Experte: 				in der PHP Datei von dem Gerätetyp den "color" Wert 				ändern, wirkt global!
 ‍‍‍"Label" | "beliebig" | Nur 				für CCU-Programme, ändert Bezeichnung des Buttoms
 ‍"showtime" | "true 				\| false" | Nur 				bestimmte Geräte, siehe 3.4.2.2
-
+‍"showstate" | "true 				\| false" | für CCU-Programme zur Visualisierung und schalten von Bedienbarkeit
 
 </dd></dl>
 <p style="line-height: 100%; margin-bottom: 0cm"><br/>
