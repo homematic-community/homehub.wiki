@@ -326,7 +326,7 @@ Einbinden in der custom.json
      "icon": "time_graph.png",
      "aufgeklappt": "0",
      "url": "http://192.168.178.66:8082/adapter/echarts/chart/index.html?preset=echarts.0.Garten%20Sensor",
-     "height":"70%"
+     "height":"450px"
      }
 
 
@@ -339,7 +339,7 @@ Parameter | Inhalt | Hinweise
 -- | -- | --
 "url" | "url" | URL 				zur externen Seite
 ‍‍"aufgeklappt" | "0 				\| 1" | Liste 				aufgeklappt anzeigen nein \| ja, Standard =1
-"height" | "0-100%" 				oder "0-630px" | Höhe 				des Frames in % oder Pixel, Breite unverändert
+"height" | "0-630px" | Höhe 				des Frames in Pixel, Breite unverändert
 
 
 </dd></dl>
