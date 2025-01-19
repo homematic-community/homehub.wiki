@@ -37,6 +37,11 @@ Die Zuordnung in die Kategorien wird über die /homehub/config/mapping.json gest
 ![grafik](https://github.com/homematic-community/homehub/assets/34574073/c3498eec-6da9-48ee-9805-9b6c0b5dac76)
 ![grafik](https://github.com/homematic-community/homehub/assets/34574073/32585749-49f4-4a26-9720-b19608501b8a)
 
+### Unterstützte Geräte
+Welche HM/HmIP-Geräte unterstützt werden, sieht man am besten, wenn man im Verzeichnis /components schaut.
 
-
+- neu aufgenommen:
+      [CUX2804](https://homematic-forum.de/forum/viewtopic.php?p=813645#p813645)
+      [CUX2802](https://homematic-forum.de/forum/viewtopic.php?p=824115#p824016)
+      [HM-Sen-LI-O](https://homematic-forum.de/forum/viewtopic.php?p=813645#p813645)
 
