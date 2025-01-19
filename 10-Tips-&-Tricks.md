@@ -1,3 +1,9 @@
+### Zugriff von Aussen (Port Forwarding)
+
+Zur Sicherheit auch hier noch einmal der Hinweis, **KEIN Port Forwarding** für einen externen Zugriff auf Homehub oder CCU zu nutzen. 
+Zu diesem Thema gibt es im Forum reichlich Warnungen, die man beherzigen sollte. Nutzt z.B. VPN stattdessen!
+
+
 ### Änderungen an custom.json/categories.json
 
 Homehub reagiert „sensibel“ auf Syntax-Fehler in der custom.json oder categories.json, insbesondere setzen von Klammern oder Kommata.
