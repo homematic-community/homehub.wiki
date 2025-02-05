@@ -139,20 +139,24 @@ Einbinden in der custom.json
 	
 Parameter | Inhalt | Hinweise
 -- | -- | --
-"ise_id" | "ise-id" | ise-id des Wertes oder CCU-Systemvariable bei Mehrfach-Grafik 
-"collect" | "Zahl" | Entspricht 				Minuten, wo Zustand der ise-id geloggt wird
-"history" | "Zahl" | Anzahl 				der Werte, die in der CSV gespeichert werden
-"legend" | "text1;text2; 				… ;text5" | Text(e), die in der Legende angezeigt werden, duch ; getrennt
+"ise_id" | "ise-id" | eine oder mehrere (durch Komma getrennte) ISE_ID des/der zu sammelnden Datenpunkte(s)
+"collect" | "Zahl" | Abstand der Speicherung in Minuten, oder feste Uhrzeit(en) im Format HH:MM[,HH:MM[,...]]
+"history" (optional)| "Zahl" | maximale Anzahl gespeicherter Werte, 1...5000. Standard 200.
+"size" (optional)| "Zahl" | Höhe des Diagramms 0...3. Standard 100% Fensterhöhe.
+"precision" (optional)| "Zahl" | Anzahl Dezimalstellen bei numerischen Werten. Standard 1.
+"only_changed" (optional)| "1"/true/"yes"| nur speichern, wenn sich der Wert geändert hat. Standard false.
+"aufgeklappt" (optional)|"1"/true/"yes": |Diagramm wird beim laden aufgeklappt. Standard false.
+"legend" | "text1;text2; … ;text5" | Text(e), die in der Legende angezeigt werden, durch ; getrennt
 
 
 </dd></dl>
 
 **Hinweise**
-* Werte werden in einer csv-Datei in /VerzeichnisDesWebservers/homehub/cache abgelegt (z.B. diagramm_19465_20.csv)
+* Werte werden in einer csv-Datei in /VerzeichnisDesWebservers/homehub/cache abgelegt (z.B. diagramm_19465_2_100.csv)
 * Ein Klick auf den Namen in der Homehub UI öffnet einen Speichern-Dialog für die CSV-Datei
 * wenn das Diagramm angezeigt wird, aber noch keine Daten, mal mit der Frau reden, mit dem Hund um die Ecke gehen oder was anderes schönes machen - dann sollte was drin sein.
 
-**Option 2** - Mehrfach
+**Option 2** - Mehrfach (absolet seit 05.02.2025 - mehrfach ise-ids werden nun unterstützt)
 
 Beispiel:
 Skript um mehrere ise_ids in einer Systemvariable (hier: sv_temperatur_og)zu speichern. Die ise_id dieser Systemvariablen kann dann für die Diagramme verwendet werden.
@@ -169,6 +173,7 @@ custom.json
 	"ise_id":"54519",
 	"history":"100",
 	"collect":"10",
+	"aufgeklappt":"1",
 	"legend":"Eltern;Leo;Tom;Bad"
 },
 ```
