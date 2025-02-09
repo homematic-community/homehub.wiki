@@ -96,14 +96,13 @@ Parameter | Inhalt | Hinweise
 Eine einfache Diagramm-Funktion für Homehub, die ohne Datenbank auskommt
 Alternativ kann man Charts aus externen Programmen/Quellen auch über Iframe einbinden
 
-**Hinweis: ab dem 5.2.25 gibt es eine verbesserte/erweiterte Version. Siehe weitere Hinweise zur Umstellung von der vorherigen Version weiter unten**
-
+**ab dem 5.2.25 gibt es eine verbesserte/erweiterte Version. Siehe Hinweise zur Umstellung von der vorherigen Version weiter unten**
 
 
 Benötigt wird/werden immer:
 
-1. die ise-id(s) des/der anzuzeigenden Werte(s) oder Variablen
-2. ein cronjob auf dem Webserver zum Aufruf der "diagramm_collect.php" (Pfade ggfls anpassen)
+* die ise-id(s) des/der anzuzeigenden Werte(s) oder Variablen
+* ein cronjob auf dem Webserver zum Aufruf der "diagramm_collect.php" (Pfade ggfls anpassen)
 
 `*/5 * * * * curl --silent http://localhost/homehub/diagramm_collect.php >/dev/null 2>&1`
 
@@ -119,24 +118,26 @@ Skript ausführen (IP/Pfad  ggf. anpassen.):
 gegebenenfalls noch den WebServer-Port an die IP anhängen
 
 
-
 Einbinden in der custom.json
 
 Parameter | Inhalt | Hinweise
 -- | -- | --
-"ise_id" | "ise-id" | eine oder mehrere (durch Komma getrennte) ISE_ID des/der zu sammelnden Datenpunkte(s)
-"collect" | "Zahl" | Abstand der Speicherung in Minuten, oder feste Uhrzeit(en) im Format HH:MM[,HH:MM[,...], Uhrzeiten durch , getrennt]
-"history" (optional)| "Zahl" | maximale Anzahl gespeicherter Werte, 1...5000. Standard 200.
-"size" (optional)| "Zahl" | Höhe des Diagramms 0...3 (30,50,70,90% Fensterhöhe). Standard 100%.
-"precision" (optional)| "Zahl" | Anzahl Dezimalstellen bei numerischen Werten. Standard 1.
-"only_changed" (optional)| "1"/true/"yes"| nur speichern, wenn sich der Wert geändert hat. Standard false.
-"aufgeklappt" (optional)|"1"/true/"yes": |Diagramm wird beim laden aufgeklappt. Standard false.
-"legend" | "text1;text2; … ;text5" | Text(e), die in der Legende angezeigt werden, durch ; getrennt
+"component" (mandatory)| "diagramm" | 
+"name" (optional)| "text" | Überschriften-Text
+"icon" (optional)| "Name .png-Datei" | siehe /homehub/icon/
+"ise_id" (mandatory)| "ise-id" | eine oder mehrere (durch Komma getrennte) ISE_ID des/der zu sammelnden Datenpunkte(s)
+"collect" (optional)| "Zahl" | Abstand der Speicherung in Minuten, oder feste Uhrzeit(en) im Format HH:MM[,HH:MM[,...], Uhrzeiten durch , getrennt], Standard = Intervall der diagramm_collect.php-Aufrufe
+"history" (optional)| "Zahl" | maximale Anzahl gespeicherter Werte, 1...5000. Standard = 200.
+"size" (optional)| "Zahl" | Höhe des Diagramms 0...3 (30,50,70,90% Fensterhöhe). Standard = 100%.
+"precision" (optional)| "Zahl" | Anzahl Dezimalstellen bei numerischen Werten. Standard = 1.
+"only_changed" (optional)| "1"/true/"yes"| nur speichern, wenn sich der Wert geändert hat. Standard = false.
+"aufgeklappt" (optional)|"1"/true/"yes": |Diagramm wird beim laden aufgeklappt. Standard = false.
+"legend" (optional)| "text1;text2; … ;text5" | Text(e), die in der Legende angezeigt werden, durch ; getrennt
 
 
 **Beispiele**
 
-1. Mehrfach (Aktualisierungsintervall so wie im cron-job definiert)
+1. Mehrfach (Aktualisierungsintervall so wie im cron-job definiert, "collect" nicht gesetzt bzw leer)
 
 ![grafik](https://github.com/user-attachments/assets/8139f3c0-ad6b-4506-b26f-1144a3499e3e)
 </dd></dl>
