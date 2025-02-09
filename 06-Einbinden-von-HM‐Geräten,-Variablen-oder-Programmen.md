@@ -82,18 +82,19 @@ Hier als Beispiel für die in der categories.json definierten Kategorie "WZ Heiz
 <font face="Liberation Serif, serif">Parameter für config.json</font></p>
 <dl><dd>
 	
-Parameter | Inhalt/Zustände | Anwendung 				& Hinweise
+Parameter | Inhalt/Zustände | Anwendung & Hinweise
 -- | -- | --
-"name" | "Name 				in CCU" | EXAKTER 				Name des Gerätekanals, Variable
-"icon" | "name 				der png-Datei | Siehe 				Abschnitt 1.2
-"display_name" | "beliebig" | Angezeigter 				Name
-"append_divider" | "true 				\| false" | Schmaler 				Spacer unter diesem Eintrag
-"operate" | "true 				\| false" | Steuern 				der Bedienbarkeit von CCU Variablen, default=true
-‍‍‍"indicator" | siehe unten		 | Farbindikator setzten/ausblenden
-‍‍‍"color" | "HEX-Wert" | Farbe 				des Farbindikators links in der Zeile.  Experte: 				in der PHP Datei von dem Gerätetyp den "color" Wert 				ändern, wirkt global!
-‍‍‍"Label" | "beliebig" | Nur 				für CCU-Programme, ändert Bezeichnung des Buttoms
-‍"showtime" | "true 				\| false" | Nur 				bestimmte Geräte, siehe unten
-‍"showstate" | "true 				\| false" | für CCU-Programme zur Visualisierung und schalten von Bedienbarkeit, siehe unten
+"name" | "Name in CCU" | EXAKTER Name des Gerätekanals, Variable
+"icon" | "name der png-Datei | Datei aus /homehub/icons
+"display_name" | "beliebig" | Angezeigter Name
+"append_divider" | "true \| false" | Schmaler Spacer unter diesem Eintrag
+"operate" | "true \| false" | Steuern der Bedienbarkeit von CCU Variablen, default=true
+‍‍‍"indicator" | siehe unten | Farbindikator setzten/ausblenden
+‍‍‍"color" | "HEX-Wert" | Farbe des Farbindikators links in der Zeile.  Experte: in der PHP Datei von dem Gerätetyp den "color" Wert ändern, wirkt global!
+‍‍‍"Label" | "beliebig" | Nur für CCU-Programme, ändert Bezeichnung des Buttoms
+‍"showtime" | "true \| false" | Nur bestimmte Geräte, siehe Kapitel zu showtime
+‍"showstate" | "true \| false" | für CCU-Programme zur Visualisierung und schalten von Bedienbarkeit, siehe unten
+"precision" | "Zahl" | Rundung auf "Zahl"-Nachkommastellen, nur für Systemvariablen des Typs Zahl
 
 </dd></dl>
 <p style="line-height: 100%; margin-bottom: 0cm"><br/>
@@ -182,6 +183,21 @@ Einbindung in custom.json
      }
 
 ![grafik](https://github.com/homematic-community/homehub/assets/34574073/ae2aaa90-9827-4e97-97a2-8035d84d65e1)
+
+***
+
+### Indikator und Bedienung für CCU-Programme (showstate)
+
+Mit dem Parameter "showstate" kann man anzeigen lassen, ob ein CCU-Programm aktiv/inaktiv ist. 
+Per klick auf das grüne/rote Icon wird der Status des Programms geändert.
+
+![2024-07-13 18_06_08-sCHappert](https://github.com/user-attachments/assets/8b97ef43-8d07-4f45-bfb9-64bfec0dfd75)
+
+Ob der Status änderbar ist, kann für jedes Programm in der CCU über "bedienbar" konfiguriert werden.
+
+
+![2024-07-13 18_10_17-HomeMatic WebUI](https://github.com/user-attachments/assets/08966be9-eef6-4a87-ae37-14f6b1cc84b4)
+
 
 
 ***
@@ -273,20 +289,6 @@ Einbinden in der custom.json
 
 Siehe auch https://homematic-forum.de/forum/viewtopic.php?f=41&t=79208&start=310#p798181
 
-
-***
-
-### Indikator und Bedienung für CCU-Programme (showstate)
-
-Mit dem Parameter "showstate" kann man anzeigen lassen, ob ein CCU-Programm aktiv/inaktiv ist. 
-Per klick auf das grüne/rote Icon wird der Status des Programms geändert.
-
-![2024-07-13 18_06_08-sCHappert](https://github.com/user-attachments/assets/8b97ef43-8d07-4f45-bfb9-64bfec0dfd75)
-
-Ob der Status änderbar ist, kann für jedes Programm in der CCU über "bedienbar" konfiguriert werden.
-
-
-![2024-07-13 18_10_17-HomeMatic WebUI](https://github.com/user-attachments/assets/08966be9-eef6-4a87-ae37-14f6b1cc84b4)
 
 
 
