@@ -26,7 +26,13 @@ Die letzte version im PDF-Format ist hier zu finden [Homematic-Forum](https://ho
 
 ### **Changelog:**
 
-**19.01.2025
+**09.02.2025**
+* Kapitel 06 Einbinden von HM‐Geräten... - neuer Parameter "precision"
+* Kapitel 07 ioBroker Integration - add - Texteingabe für "text"; add - midasmode
+* Kapitel 08 Custom Components - Überarbeitung Diagramm
+* Kapitel 10 Tips & Tricks - zusätzliche Seite zum json-Check
+
+**19.01.2025**
 * Kapitel 02 Installation - add: Docker Integration
 * Kapitel 04 Grundeinstellung & erster Start - add: config.php Parameter für HTTPS-Zugriff auf CCU
 * Kapitel 04 Grundeinstellung & erster Start - neu: Kapitel für unterstützte neue Geräte 
