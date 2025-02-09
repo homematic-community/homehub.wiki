@@ -6,13 +6,17 @@ Zu diesem Thema gibt es im Forum reichlich Warnungen, die man beherzigen sollte.
 
 ### Änderungen an custom.json/categories.json
 
+**Wichtig::** zum editieren von HH-Dateien sollte der Editor im UTF-8 Format arbeiten. Sonst gibt es Probleme (leere Seiten, etc.) z.B. beim Verwenden von Sonderzeichen. 
+Alternativ: siehe Kapitel "Umlaute & Sonderzeichen" 
+
 Homehub reagiert „sensibel“ auf Syntax-Fehler in der custom.json oder categories.json, insbesondere setzen von Klammern oder Kommata.
 Auswirkungen bei Fehlern gehen im einfachsten Fall von der nicht-Anzeige einer einzelnen Zeile in der UI, über eine komplett leere Kategorie-Seite, bis zu komplett leeren Kategorien.
 Falls man also in der json-Syntax noch nicht so erfahren ist, empfiehlt es sich, immer erst nur einzelne Blöcke oder Zeilen zu ändern → speichern → kontrollieren.
 Die Suche nach solchen Fehlern in größeren Blöcken kann mitunter ziemlich zeitraubend werden.
-Eine gute Hilfe ist z.B. diese Seite https://jsonformatter.curiousconcept.com/
+Eine gute Hilfe ist z.B. diese Seiten 
+* https://jsonformatter.curiousconcept.com/
+* https://jsonlint.com/
 
-**Wichtig::** zum editieren von HH-Dateien sollte der Editor im UTF-8 Format arbeiten. Sonst gibt es Probleme (leere Seiten, etc.) z.B. beim Verwenden von Sonderzeichen. 
 
 ***
 
