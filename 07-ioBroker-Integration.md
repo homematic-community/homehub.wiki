@@ -13,17 +13,18 @@ Parameter für config.json
 <body lang="de-DE" link="#000080" vlink="#800000" dir="ltr">
 <dl><dd>
 	
-Parameter | Inhalt/Zustände | Anwendung 				& Hinweise
+Parameter | Inhalt/Zustände | Anwendung & Hinweise
 -- | -- | --
 "component" | "ioBroker" | fix
-"api" | "http://IpdesioBrokers:8087" | Port 				lt. config des SimpleAPI-Adapters, Standard 8087
-"name" | "beliebig" | Achtung 				bei Sonderzeichen
-"icon" | "NameIconDatei.png" | Verzeichnis 				/homehub/icon/
-"objekt" | "ObjektIDioBroker" | ID 				aus ioBroker Objektbaum
-"modus" | "toggle","program","text","dimmer","color" | Siehe 				Beispiele
-"unit" | 1. 				"beliebig";  2. "Zahl" | 1. 				für Parameter = "text" ← zeigt Text, z.B. Einheit 				 2. für Parameter = "dimmer" ← max. Wert in 				ioB
-"label" | "beliebig" | Nur 				für "program", ändert Bezeichnung des Buttoms
-„showtime“‍ | „true 				\| false“ | Zeigt 				letzten Timestamp des Objektes. Gültig für toggle, program, 				text, dimmer, color, siehe Beispiel 3
+"api" | "http://IpdesioBrokers:8087" | Port lt. config des SimpleAPI-Adapters, Standard 8087
+"name" | "beliebig" | Achtung bei Sonderzeichen
+"icon" | "NameIconDatei.png" | Verzeichnis /homehub/icon/
+"objekt" | "ObjektIDioBroker" | ID aus ioBroker Objektbaum
+"modus" | "toggle","program","text","dimmer","color" | Siehe Beispiele
+"modus" | "midasmode" | speziell für ioBroker.midas-aquatemp Adapter [siehe hier](https://homematic-forum.de/forum/viewtopic.php?p=808037#p808203)
+"unit" | 1. "beliebig";  2. "Zahl" | 1. für Parameter = "text" ← zeigt Text, z.B. Einheit \| 2. für Parameter = "dimmer" ← max. Wert in ioB
+"label" | "beliebig" | Nur für "program", ändert Bezeichnung des Buttoms
+„showtime“‍ | „true \| false“ | Zeigt letzten Timestamp des Objektes. Gültig für toggle, program, text, dimmer, color, siehe Beispiel 3
 
 
 </dd></dl>
@@ -32,10 +33,15 @@ Parameter | Inhalt/Zustände | Anwendung 				& Hinweise
 für "unit": für z.B. Farbtemperatur kann der notwendige Wertebereich, um den vollen Einstellbereich verwenden zu können, 
 	nicht 0-100, sondern z.B. 0-550 sein. Das kann man in ioBroker testen und den max Wert hier hinterlegen.
 
+Beim Modus "text" kann man jetzt per inputfeld einen neuen Wert setzen
+![grafik](https://github.com/user-attachments/assets/42b97e25-6bee-43e5-9c4d-a61370aad833)
+
+
+
 ***
 ### Beispiele
 
-**1. Modus = "toggle": Zigbee Schalter**
+**Modus = "toggle": Zigbee Schalter**
 
      {
      "component":"ioBroker", 
@@ -47,7 +53,7 @@ für "unit": für z.B. Farbtemperatur kann der notwendige Wertebereich, um den v
      }
 ![grafik](https://github.com/homematic-community/homehub/assets/34574073/b56b1e21-387a-47b7-9c0b-f6d50df0ee30)
 
-**2. Modus = "program": Zigbee Taster**
+**Modus = "program": Zigbee Taster**
 
      {
      "component":"ioBroker", 
@@ -60,7 +66,7 @@ für "unit": für z.B. Farbtemperatur kann der notwendige Wertebereich, um den v
      }
 ![grafik](https://github.com/homematic-community/homehub/assets/34574073/e4eb9707-45ea-4b4a-b0a8-3d42730359b9)
 
-**3. Modus = "text": Linux-Adapter Abfrage is-online (zeigt Ergebnis der letzten Abfrage mit Zeitpunkt)
+**Modus = "text": Linux-Adapter Abfrage is-online (zeigt Ergebnis der letzten Abfrage mit Zeitpunkt)**
 
      {
      "component":"ioBroker", 
@@ -77,7 +83,7 @@ für "unit": für z.B. Farbtemperatur kann der notwendige Wertebereich, um den v
 Hinweis: nach klicken auf den Namen erscheint ein Eingabefenster mit dem man in ioBroker beschreibbare Werte setzen kann. 
 [Beispiel-Anwendung](https://homematic-forum.de/forum/viewtopic.php?p=808037#p808203)
 
-**4. Modus = "text": Linux-Adapter Batterie Ladezustand
+**Modus = "text": Linux-Adapter Batterie Ladezustand**
 
      {
      "component":"ioBroker", 
@@ -90,7 +96,7 @@ Hinweis: nach klicken auf den Namen erscheint ein Eingabefenster mit dem man in 
      }
 ![grafik](https://github.com/homematic-community/homehub/assets/34574073/bee77715-41fd-4139-b741-44154200b3f1)
 
-**5. Modus = "text": Shelly pro 3EM Spannung
+**Modus = "text": Shelly pro 3EM Spannung**
 
      {
      "component":"ioBroker", 
@@ -103,7 +109,7 @@ Hinweis: nach klicken auf den Namen erscheint ein Eingabefenster mit dem man in 
      }
 ![grafik](https://github.com/homematic-community/homehub/assets/34574073/0b016d06-9736-44cf-bc1b-ddfd4a0c8b53)
 
-**6. Modus = "color" (kombiniert): RGB-LED-Strip
+**Modus = "color" (kombiniert): RGB-LED-Strip**
 
      {
      "component":"ioBroker", 
@@ -115,7 +121,7 @@ Hinweis: nach klicken auf den Namen erscheint ein Eingabefenster mit dem man in 
      }
 ![grafik](https://github.com/homematic-community/homehub/assets/34574073/75ed58d7-dbea-4a06-81f3-acbc0da7bbf7)
 
-**7. Modus = "dimmer" (kombiniert): Zigbee-Lampe kalt-/warmweiss (Einstellbereich 0-550)
+**Modus = "dimmer" (kombiniert): Zigbee-Lampe kalt-/warmweiss (Einstellbereich 0-550)**
 
      {
      "component":"ioBroker", 
