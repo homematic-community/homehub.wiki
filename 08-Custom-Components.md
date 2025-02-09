@@ -96,69 +96,135 @@ Parameter | Inhalt | Hinweise
 Eine einfache Diagramm-Funktion für Homehub, die ohne Datenbank auskommt
 Alternativ kann man Charts aus externen Programmen/Quellen auch über Iframe einbinden
 
-![grafik](https://github.com/homematic-community/homehub/assets/34574073/6c28ba95-27bb-4ed8-b57f-d102a0065f14)
+**Hinweis: ab dem 5.2.25 gibt es eine verbesserte/erweiterte Version. Siehe weitere Hinweise zur Umstellung von der vorherigen Version weiter unten**
+
+
 
 Benötigt wird/werden immer:
-1. die ise-id(s) des/der anzuzeigenden Werte(s) oder Variablen
-2. ein cronjob auf dem Webserver für "diagramm_collect.php" (Pfade ggfls anpassen)
 
-`*/1 * * * * curl --silent http://localhost/homehub/diagramm_collect.php >/dev/null 2>&1`
+1. die ise-id(s) des/der anzuzeigenden Werte(s) oder Variablen
+2. ein cronjob auf dem Webserver zum Aufruf der "diagramm_collect.php" (Pfade ggfls anpassen)
+
+`*/5 * * * * curl --silent http://localhost/homehub/diagramm_collect.php >/dev/null 2>&1`
 
 oder falls der WebServer-Port nicht 80 ist
 
-`*/1 * * * * curl --silent http://localhost[:port]/homehub/diagramm_collect.php >/dev/null 2>&1`
+`*/5 * * * * curl --silent http://localhost[:port]/homehub/diagramm_collect.php >/dev/null 2>&1`
 
 Bei der Synology kann man eine Aufgabe erstellen. (täglich wiederholen, Start 0:00, jede Minute, Ende 23:59)
 Skript ausführen (IP/Pfad  ggf. anpassen.):
  
 `curl http://IPdesWebServers/homehub/diagramm_collect.php`
 
-oder falls der WebServer-Port nicht 80 ist
+gegebenenfalls noch den WebServer-Port an die IP anhängen
 
-curl http://IPdesWebServers[:port]/homehub/diagramm_collect.php
 
-.
-**Option 1** - Einfach
 
 Einbinden in der custom.json
 
-     {
-     "component":"diagramm",
-     "name":"Grafik einfach",
-     "icon":"time_graph.svg",
-     "ise_id":"19467",
-     "history":"10",
-     "collect":"3"
-     }
-
-
-<html>
-</head>
-<body lang="de-DE" link="#000080" vlink="#800000" dir="ltr">
-<dl><dd>
-	
 Parameter | Inhalt | Hinweise
 -- | -- | --
 "ise_id" | "ise-id" | eine oder mehrere (durch Komma getrennte) ISE_ID des/der zu sammelnden Datenpunkte(s)
-"collect" | "Zahl" | Abstand der Speicherung in Minuten, oder feste Uhrzeit(en) im Format HH:MM[,HH:MM[,...]]
+"collect" | "Zahl" | Abstand der Speicherung in Minuten, oder feste Uhrzeit(en) im Format HH:MM[,HH:MM[,...], Uhrzeiten durch , getrennt]
 "history" (optional)| "Zahl" | maximale Anzahl gespeicherter Werte, 1...5000. Standard 200.
-"size" (optional)| "Zahl" | Höhe des Diagramms 0...3. Standard 100% Fensterhöhe.
+"size" (optional)| "Zahl" | Höhe des Diagramms 0...3 (30,50,70,90% Fensterhöhe). Standard 100%.
 "precision" (optional)| "Zahl" | Anzahl Dezimalstellen bei numerischen Werten. Standard 1.
 "only_changed" (optional)| "1"/true/"yes"| nur speichern, wenn sich der Wert geändert hat. Standard false.
 "aufgeklappt" (optional)|"1"/true/"yes": |Diagramm wird beim laden aufgeklappt. Standard false.
 "legend" | "text1;text2; … ;text5" | Text(e), die in der Legende angezeigt werden, durch ; getrennt
 
 
+**Beispiele**
+
+1. Mehrfach (Aktualisierungsintervall so wie im cron-job definiert)
+
+![grafik](https://github.com/user-attachments/assets/8139f3c0-ad6b-4506-b26f-1144a3499e3e)
 </dd></dl>
 
+	"component":"diagramm",
+	"name":"Leistung L1-L3",
+	"icon":"time_graph.png",
+	"ise_id":"19397,19417,19437",
+	"history":"1000",
+	"size":"1",
+	"legend":"L1;L2;L3",
+	"aufgeklappt":"true"
+
+
+<html>
+</head>
+<body lang="de-DE" link="#000080" vlink="#800000" dir="ltr">
+<dl><dd>
+2. Mehrfach - (Aktualisierungsintervall über festgelegte Uhrzeit(en))
+
+![grafik](https://github.com/user-attachments/assets/5c200bce-e695-4063-b96e-821ac337ad47)
+
+
+</dd></dl>
+
+	{
+	"component":"diagramm",
+	"name":"Leistung L1-L3 - TimeBased",
+	"icon":"time_graph.png",
+	"ise_id":"19397,19417,19437",
+	"collect":"07:55,08:05,08:15,08:25",
+	"history":"500",
+	"size":"1",
+	"legend":"L1;L2;L3",
+	"aufgeklappt":"true"
+	}
+
+<html>
+</head>
+<body lang="de-DE" link="#000080" vlink="#800000" dir="ltr">
+<dl><dd>
+
+
+3. Mehrfach - (Aktualisierung über ein definiertes Zeitintervall [min])
+
+![grafik](https://github.com/user-attachments/assets/b711d16f-7fe2-4105-ad99-3ae52af38554)
+
+</dd></dl>
+
+		{
+		"component":"diagramm",
+		"name":"Schimmelneigung Chart",
+		"icon":"time_graph.png",
+		"ise_id":"25165,29779,29781",
+		"history":"168",
+		"collect":"60",
+		"legend":"WZ;SZ;B",
+		"size":"0",
+		"aufgeklappt":"true"
+		}
+
+<html>
+</head>
+<body lang="de-DE" link="#000080" vlink="#800000" dir="ltr">
+<dl><dd>
+
+
+	
 **Hinweise**
-* Werte werden in einer csv-Datei in /VerzeichnisDesWebservers/homehub/cache abgelegt (z.B. diagramm_19465_2_100.csv)
+* Werte werden in einer csv-Datei in /VerzeichnisDesWebservers/homehub/cache abgelegt im Format diagramm_ise-id(s)_collect_history.csv)
+für Beispiel 1:  diagramm_19397-19417-19437_0_1000.csv
+für Beispiel 2:  diagramm_19397-19417-19437_07-55-08-05-08-15-08-25_500.csv
+
 * Ein Klick auf den Namen in der Homehub UI öffnet einen Speichern-Dialog für die CSV-Datei
-* wenn das Diagramm angezeigt wird, aber noch keine Daten, mal mit der Frau reden, mit dem Hund um die Ecke gehen oder was anderes schönes machen - dann sollte was drin sein.
 
-**Option 2** - Mehrfach (absolet seit 05.02.2025 - mehrfach ise-ids werden nun unterstützt)
+* wenn die Meldung "Cache-Datei existiert nicht" oder das neue Diagramm ohne Daten angezeigt wird, dann mal mit der Frau reden, mit dem Hund um die Ecke gehen oder was anderes schönes machen - dann sollte was drin sein.
 
-Beispiel:
+* Umstellung alte -> neue Version bei schon existierenden Diagrammen:
+  - die Dateinamen in Cache werden nach dem ersten Durchlauf der diagramm_collect.php automatisch auf das neue Format geändert
+  - alte Datenpunke bleiben erhalten
+  - ggfls. noch den Parameter "size" setzen - falls etwas kleinere Anzeige gewünscht 
+
+
+ 
+
+**Option - Mehrfach** (altes Format, obsolet seit 05.02.2025 - mehrfach ise-ids werden nun unterstützt):
+
+
 Skript um mehrere ise_ids in einer Systemvariable (hier: sv_temperatur_og)zu speichern. Die ise_id dieser Systemvariablen kann dann für die Diagramme verwendet werden.
 ```
 !Eltern - Leo - Tom - Bad
