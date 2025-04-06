@@ -114,3 +114,10 @@ Falls man nicht selber Hand anlegen kann oder möchte: einfach im Homehub-Thread
 ..und nicht vergessen: falls man selber hand anlegt, bitte über einen pull request, Github issue oder dem Forum teilen - Danke!
 
 
+***
+
+### Existierende Gräte modifizieren
+
+Falls man existierende Greräte aus dem components-Verzeichnis an seine eigenen Bedürfnisse anpasst, so kann man diese unter dem ursprünglichen Dateinamen im Verzeichnis /custom/components ablegen. Dieses Verzeichnis hat Vorrang. 
+Damit ist sichergestellt, das diese Veränderung beim nächsten update nicht überschrieben wird.
+[Siehe auch ](https://homematic-forum.de/forum/viewtopic.php?f=41&t=82105&p=825391#p825384)
