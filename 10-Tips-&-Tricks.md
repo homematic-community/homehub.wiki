@@ -19,7 +19,9 @@ Eine gute Hilfe ist z.B. diese Seiten
 * https://jsonformatter.curiousconcept.com/
 * https://jsonlint.com/
 
-Seit dem update von März 25 bekommt man jetzt auch einen einfachen Hinweistext angezeigt, das es einen Syntax-Fehler gibt und in welcher Datei dieser ist.
+Seit dem update von März 25 (4.1.4):
+- bekommt man jetzt auch einen einfachen Hinweistext angezeigt, das es einen Syntax-Fehler gibt und in welcher Datei dieser ist.
+- wurde eine UTF8-Konvertierung eingebaut
 
 Beispiel für fehlendes Komma in der custom.json
 
