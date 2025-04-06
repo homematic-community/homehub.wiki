@@ -93,7 +93,16 @@ Beispiel: HmIP-BBL vorhanden, HmIP-BBL-2 noch nicht
 
 * Die "HmIP-BBL.php" im Verzeichnis /components/ kopieren und als "HmIP-BBL-2.php" speichern. 
 * In dieser Datei den Funktionsnamen "HmIP_BBL($component)" durch "HmIP_BBL_2($component)" ersetzen (**UTF-8 Editor verwenden**).
-* Im Ordner /js/ die "script.js.php" noch anpassen. Im Bereich "components" die Zeile mit "case 'HmIP-BBL':" kopieren und als "case 'HmIP-BBL-2':" darunter einfügen. 
+* Im Ordner /js/ die "script.js.php" anpassen. Im Bereich "components" die Zeile mit "case 'HmIP-BBL':" kopieren und als "case 'HmIP-BBL-2':" darunter einfügen. 
+* in der Datei /config/mapping.json in der passenden Kategorie (Aktoren, Beschattung,...) einen neuen Block für das neue Gerät einfügen. 
+Man kann auch ohne Änderung der mapping.json das "neue" Gerät schon in der custom.json nutzen. Es taucht aber noch nicht in den Standard-Kategorien auf
+
+Hier 
+`           {
+                "name": "HmIP-BBL-2",
+                "icon": "fts_shutter_40.png"
+            },`
+
 * Fertig.
 
 Siehe auch [Forum hier ff](https://homematic-forum.de/forum/viewtopic.php?f=41&t=82105&start=150#p805057)
