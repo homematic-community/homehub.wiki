@@ -158,8 +158,11 @@ Beispiel:
 Hinweis: der Wert des ersten Textes in einer CCU-Variablen des Typs Logik oder Werteliste ist immer Null (0)
 
 2. Für CCU-Variable des Typs Zahl
-Beispiel:
+Beispiel (aufsteigend):
 "indicator": "40,true;60,warn;100,alarm" – Vergleichsoperanden werden nicht gebraucht. Hier wird bei <=40 grün, bei <=60 gelb und <=100 rot angezeigt.
+
+Beispiel (absteigend):
+"indicator": "100,true;60,warn;40,alarm" – Hier wird bei >=100 grün, bei >=60 gelb und >=40 rot angezeigt.
 
 ***
 
