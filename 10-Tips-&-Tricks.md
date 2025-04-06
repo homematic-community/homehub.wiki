@@ -98,10 +98,12 @@ Beispiel: HmIP-BBL vorhanden, HmIP-BBL-2 noch nicht
 Man kann auch ohne Änderung der mapping.json das "neue" Gerät schon in der custom.json nutzen. Es taucht aber noch nicht in den Standard-Kategorien auf
 
 Hier 
-`           {
-                "name": "HmIP-BBL-2",
-                "icon": "fts_shutter_40.png"
-            },`
+
+       {
+       "name": "HmIP-BBL-2",
+       "icon": "fts_shutter_40.png"
+       },
+
 
 * Fertig.
 
