@@ -104,11 +104,11 @@ Benötigt wird/werden immer:
 * die ise-id(s) des/der anzuzeigenden Werte(s) oder Variablen
 * ein cronjob auf dem Webserver zum Aufruf der "diagramm_collect.php" (Pfade ggfls anpassen)
 
-`*/5 * * * * curl --silent http://localhost/homehub/diagramm_collect.php >/dev/null 2>&1`
+`*/1 * * * * curl --silent http://IPdesWebServers/homehub/diagramm_collect.php >/dev/null 2>&1`
 
 oder falls der WebServer-Port nicht 80 ist
 
-`*/5 * * * * curl --silent http://localhost[:port]/homehub/diagramm_collect.php >/dev/null 2>&1`
+`*/1 * * * * curl --silent http://IPdesWebServers[:port]/homehub/diagramm_collect.php >/dev/null 2>&1`
 
 Bei der Synology kann man eine Aufgabe erstellen. (täglich wiederholen, Start 0:00, jede Minute, Ende 23:59)
 Skript ausführen (IP/Pfad  ggf. anpassen.):
@@ -125,15 +125,26 @@ Parameter | Inhalt | Hinweise
 "component" (mandatory)| "diagramm" | 
 "name" (optional)| "text" | Überschriften-Text
 "icon" (optional)| "Name .png-Datei" | siehe /homehub/icon/
-"ise_id" (mandatory)| "ise-id" | eine oder mehrere (durch Komma getrennte) ISE_ID des/der zu sammelnden Datenpunkte(s)
-"collect" (optional)| "Zahl" | Abstand der Speicherung in Minuten, oder feste Uhrzeit(en) im Format HH:MM[,HH:MM[,...], Uhrzeiten durch , getrennt], Standard = Intervall der diagramm_collect.php-Aufrufe
+"ise_id" (mandatory)| "ise-id" | eine oder mehrere (durch Komma getrennte) ISE_ID(s) des/der zu sammelnden Datenpunkte(s)
+"collect" (optional)| "Zahl" | Abstand der Speicherung in Minuten, oder feste Uhrzeit(en) im Format HH:MM[,HH:MM[,...], Uhrzeiten durch , getrennt], Standard = Intervall der diagramm_collect.php-Aufrufe, siehe Hinweis #1
 "history" (optional)| "Zahl" | maximale Anzahl gespeicherter Werte, 1...5000. Standard = 200.
-"size" (optional)| "Zahl" | Höhe des Diagramms 0...3 (30,50,70,90% Fensterhöhe). Standard = 100%.
 "precision" (optional)| "Zahl" | Anzahl Dezimalstellen bei numerischen Werten. Standard = 1.
 "only_changed" (optional)| "1"/true/"yes"| nur speichern, wenn sich der Wert geändert hat. Standard = false.
+"size" (optional)| "Zahl" | Höhe des Diagramms 0...3 (30,50,70,90% Fensterhöhe). Standard = 100%.
 "aufgeklappt" (optional)|"1"/true/"yes": |Diagramm wird beim laden aufgeklappt. Standard = false.
-"legend" (optional)| "text1;text2; … ;text5" | Text(e), die in der Legende angezeigt werden, durch ; getrennt
+"legend" (optional)| "text1;text2; … ;text_n" | Text(e), die in der Legende angezeigt werden, durch ; getrennt
+"color" (optional)| "html-Farbcode" | HTML-Farbcode des Balkens am linken Rand. Standard transparent
+"point-radius" (optional)| "Zahl"| Durchmesser der Messwertpunkte in px. Standard 0.
+"line-color" (optional)| "Zahl"| Linienfarbe 0-10. Bei mehreren ise_id eine Farbe für alle oder durch Komma getrennt. Standard 0,1,2,...,10 sihe Hinweis #2.
+"min-y" (optional)| "Zahl"| Unterster Wert der Y-Achse. Standard automatisch angepasst an Werte.
+"max-y" (optional)| "Zahl"| Oberster Wert der Y-Achse. Standard automatisch angepasst an Werte.
+"bool-true-value", "bool-false-value" (optional| "1,0"| Umrechnungswerte für boolean Datenpunkte (z.B. true bzw. false). Standard 1 / 0
 
+**Hinweis #1:** falls der Parameter "collect" verwendet wird, sollte dieser ein ganzzahliges Vielfaches des Intervalls des cron-jobs sein. Andernfalls können Datenpunkte verlohren gehen.
+
+**Hinweis #2:** die aktuell hinterlegten hex-codes und ihre Reihenfolge können in der diagramm.php in Zeile 33 nachgeschaut werden
+
+`$colors = array('53a6dc', 'ec7657', 'f3af54', 'adff2f', '6a3ba3', 'cc3300', 'ffff00', 'ffffcc', '339933', '999966', 'cc33ff');`
 
 **Beispiele**
 
@@ -220,8 +231,11 @@ für Beispiel 2:  diagramm_19397-19417-19437_07-55-08-05-08-15-08-25_500.csv
   - alte Datenpunke bleiben erhalten
   - ggfls. noch den Parameter "size" setzen - falls etwas kleinere Anzeige gewünscht 
 
-
- 
+* Testmodi:
+  - `http://IPderWebServers[:port]/homehub/diagramm_collect.php?dryrun` macht eine Simulation, ohne dass die CSV beschrieben werden, und gibt zusätzliche Informationen aus.
+  - `diagramm_collect.php?minute=122&dryrun` kann man simulieren, als wäre Minute 122 des Tages.
+  - `diagramm_collect.php?verbose` beschreibt die cache-Datei und liefert die gleichen zusätzlichen Ausgaben wie dryrun.
+  - `http://IPderWebServers[:port]/homehub/diagramm_collect.php` zeigt Details zur Übernahme und Wegschreiben der Daten aller definierten Diagramme.
 
 **Option - Mehrfach** (altes Format, obsolet seit 05.02.2025 - mehrfach ise-ids werden nun unterstützt):
 
