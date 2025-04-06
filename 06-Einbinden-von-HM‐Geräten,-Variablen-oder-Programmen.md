@@ -186,6 +186,14 @@ Einbindung in custom.json
 
 ***
 
+### Duty Cycle, Carrier Sense
+Die Anzeige wird jetzt auch für bestimmte Funkmodule nativ unterstützt (RPI-RF-MOD,HmIP-RFUSB). Das Modul ist in der Kategorie "Sender" zu finden und kann beliebig in der custom.json genutzt werden.
+
+![2025-01-06 15_05_37-Window](https://github.com/user-attachments/assets/6d0ec767-bd76-42c9-ba2d-a916f774fcd3)
+
+
+***
+
 ### Indikator und Bedienung für CCU-Programme (showstate)
 
 Mit dem Parameter "showstate" kann man anzeigen lassen, ob ein CCU-Programm aktiv/inaktiv ist. 
