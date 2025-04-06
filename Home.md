@@ -20,7 +20,7 @@ Für Fragen, empfiehlt sich auch das Homematic-Forum und hier insbesondere die H
 ![grafik](https://github.com/homematic-community/homehub/assets/34574073/6d0fe037-458e-4efe-98df-77de3b6fafef)
 
 
-Die letzte version im PDF-Format ist hier zu finden [Homematic-Forum](https://homematic-forum.de/forum/viewtopic.php?f=41&t=81476)
+seit Version 4.1.4 (März 2025) wurde auch ein change-log für die wichtigsten Änderungen zum vorherigen release. Zu finden in Github unter "releases"
 
 ***
 
