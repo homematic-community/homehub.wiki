@@ -26,6 +26,13 @@ Die letzte version im PDF-Format ist hier zu finden [Homematic-Forum](https://ho
 
 ### **Changelog:**
 
+**06.04.2025**
+* Kapitel 06 Einbinden von HM‐Geräten - add: "indicator"-Logik bei absteigenden Grenzen
+* Kapitel 06 Einbinden von HM‐Geräten - Anzeige von DC & CS
+* Kapitel 08 Custom Components - neue Parameter für  Diagramm, diverse Hinweise
+* Kapitel 10 Änderungen an custom.json/categories.json - neue Hinweisfunktion bei Fehlern, UTF8-Konvertierung
+* Kapitel 10 Tips & Tricks - add: Existierende Gräte modifizieren
+
 **09.02.2025**
 * Kapitel 06 Einbinden von HM‐Geräten... - neuer Parameter "precision"
 * Kapitel 07 ioBroker Integration - add - Texteingabe für "text"; add - midasmode
