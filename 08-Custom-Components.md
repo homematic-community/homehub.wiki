@@ -261,6 +261,26 @@ custom.json
 
 ![2025-01-19 08_25_31-Window-1](https://github.com/user-attachments/assets/ebe77227-efb0-4fc2-9660-6bc6d2f7f0c7)
 
+***
+### Text
+
+Komponente, um Text / HTML Code anzuzeigen
+
+Einbinden in der custom.json
+
+     {
+        "component": "Text",  
+        "text": "Dies ist ein Text der doch etwas länger<br>Test"
+     }
+
+<dl><dd>
+	
+Parameter | Inhalt | Hinweise
+-- | -- | --
+"text" | "Text" | Kann Text und HTML Code beinhalten
+
+
+</dd></dl>
 
 ***
 ### ExtLink
@@ -272,16 +292,6 @@ Um in der Navigationsleiste ggf. die ein oder andere Schaltfläche sparen zu kö
 
 
 Einbinden in der custom.json
-
-     {
-     "component": "ExtLink",  
-     "name": "Systemvariablen",
-     "icon": "control_clear.png",
-     "url": "/index.php/Systemvariablen",
-     "color": "#CC0000"
-     }
-
-oder
 
      {
         "component": "ExtLink",  
@@ -313,6 +323,8 @@ oder falls der Standard-Port des Webservers nicht 80 ist
 Parameter | Inhalt | Hinweise
 -- | -- | --
 "url" | "url" | URL 				zur externen Seite oder einer Kategorie in der index.php
+"new_window" | "true" | Öffnet die Seite in einem neuen Fenster
+"text" | "Text" | Beschriftung des Buttons ändern - Standard Öffnen
 
 
 </dd></dl>
