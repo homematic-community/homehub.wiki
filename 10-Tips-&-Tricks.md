@@ -129,7 +129,7 @@ Damit ist sichergestellt, das diese Veränderung beim nächsten update nicht üb
 
 Die export.json bildet die Grundlage der Geräte und Ansicht. Für die Bereitstellung von neuen Komponenten, welche man selbst nicht im Besitz hat, oder verändern von bestehenden kann  man eine Entwicklungsumgebung nutzen. Diese gibt es in zwei Ausprägungen, für die am besten eine zweite HomeHub Installation (zweiter Ordner z. B. "homehubtest") bereitsteht.
 
-## Variante 1 (lite)
+**Variante 1 (lite)**
 
 Benötigte Dateien aus dem "config"-Ordner:
 
@@ -146,7 +146,7 @@ Dann kannst du die allgemeinen Links:
 
 nutzen. Bei bisher nicht existierenden Komponenten muss noch ein entsprechender Eintrag unter "config/mapping.json" erfolgen, damit die Komponente in der Übersicht angezeigt wird.
 
-## Variante 2 (complete)
+**Variante 2 (complete)**
 
 Benötigte Dateien aus dem "config"-Ordner:
 
