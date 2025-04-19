@@ -123,3 +123,38 @@ Falls man nicht selber Hand anlegen kann oder möchte: einfach im Homehub-Thread
 Falls man existierende Greräte aus dem components-Verzeichnis an seine eigenen Bedürfnisse anpasst, so kann man diese unter dem ursprünglichen Dateinamen im Verzeichnis /custom/components ablegen. Dieses Verzeichnis hat Vorrang. 
 Damit ist sichergestellt, das diese Veränderung beim nächsten update nicht überschrieben wird.
 [Siehe auch ](https://homematic-forum.de/forum/viewtopic.php?f=41&t=82105&p=825391#p825384)
+
+
+###  Development Mode
+
+Die export.json bildet die Grundlage der Geräte und Ansicht. Für die Bereitstellung von neuen Komponenten, welche man selbst nicht im Besitz hat, oder verändern von bestehenden kann  man eine Entwicklungsumgebung nutzen. Diese gibt es in zwei Ausprägungen, für die am besten eine zweite HomeHub Installation (zweiter Ordner z. B. "homehubtest") bereitsteht.
+
+## Variante 1 (lite)
+
+Benötigte Dateien aus dem "config"-Ordner:
+
+* export.json
+
+Kopiere die export.json nach "config" und "dev". 
+
+Dann kannst du die allgemeinen Links:
+
+* ?seite=Aktoren
+* ?seite=Sender
+* ?seite=Fenster
+...
+
+nutzen. Bei bisher nicht existierenden Komponenten muss noch ein entsprechender Eintrag unter "config/mapping.json" erfolgen, damit die Komponente in der Übersicht angezeigt wird.
+
+## Variante 2 (complete)
+
+Benötigte Dateien aus dem "config"-Ordner:
+
+* export.json
+* custom.json
+* categories.json
+* config.php (ohne kennwörter)
+
+Kopiere die export.json nach "dev", sowie alle Dateien nach "config". Somit erhältst du die identische Ansicht wie der Anwender.
+
+_Achtung_: Die Testumgebung simuliert in teilen die CCU, ist nicht perfekt, aber war bisher immer ausreichend.
