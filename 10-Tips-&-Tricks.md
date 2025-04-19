@@ -125,6 +125,8 @@ Damit ist sichergestellt, das diese Veränderung beim nächsten update nicht üb
 [Siehe auch ](https://homematic-forum.de/forum/viewtopic.php?f=41&t=82105&p=825391#p825384)
 
 
+***
+
 ###  Development Mode
 
 Die export.json bildet die Grundlage der Geräte und Ansicht. Für die Bereitstellung von neuen Komponenten, welche man selbst nicht im Besitz hat, oder verändern von bestehenden kann  man eine Entwicklungsumgebung nutzen. Diese gibt es in zwei Ausprägungen, für die am besten eine zweite HomeHub Installation (zweiter Ordner z. B. "homehubtest") bereitsteht.
