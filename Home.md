@@ -26,6 +26,9 @@ seit Version 4.1.4 (März 2025) wurde auch ein change-log für die wichtigsten �
 
 ### **Changelog:**
 
+**19.04.2025**
+* Kapitel 10 Development Mode - Einrichten einer Testumgebung für nicht vorhandene Geräte
+
 **06.04.2025**
 * Kapitel 06 Einbinden von HM‐Geräten - add: "indicator"-Logik bei absteigenden Grenzen
 * Kapitel 06 Einbinden von HM‐Geräten - Anzeige von DC & CS
