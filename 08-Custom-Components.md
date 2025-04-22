@@ -285,13 +285,30 @@ Parameter | Inhalt | Hinweise
 ***
 ### ExtLink
 
-Komponente, um externe URLs auf einer neuen Seite aufzurufen
+Komponente, um (externe) URLs aufzurufen
+
+<html>
+</head>
+<body lang="de-DE" link="#000080" vlink="#800000" dir="ltr">
+<dl><dd>
+	
+Parameter | Inhalt | Hinweise
+-- | -- | --
+"url" | "url" | URL zur externen Seite oder z.B. einer Kategorie in der index.php
+"new_window" | "true" | Öffnet die Seite in einem neuen Fenster, Standard = false
+"text" | "Text" | Beschriftung des Buttons ändern - Standard = "Öffnen"
+
+
+</dd></dl>
+
 
 **Beispiel 1**
 Um in der Navigationsleiste ggf. die ein oder andere Schaltfläche sparen zu können, kann man ExtLink als Element einbinden und darüber z.B. eine Kategorie über die index.php anzuzeigen (hier die Liste der Systemvariablen)
 
 
 Einbinden in der custom.json
+
+(hier wird der Link wird im gleichen Tab geöffnet)
 
      {
         "component": "ExtLink",  
@@ -315,32 +332,22 @@ oder falls der Standard-Port des Webservers nicht 80 ist
 ![grafik](https://github.com/homematic-community/homehub/assets/34574073/b5890ae1-c9c7-480b-8ddf-87cd2fc44d85)
 
 
-<html>
-</head>
-<body lang="de-DE" link="#000080" vlink="#800000" dir="ltr">
-<dl><dd>
-	
-Parameter | Inhalt | Hinweise
--- | -- | --
-"url" | "url" | URL 				zur externen Seite oder einer Kategorie in der index.php
-"new_window" | "true" | Öffnet die Seite in einem neuen Fenster
-"text" | "Text" | Beschriftung des Buttons ändern - Standard Öffnen
-
-
-</dd></dl>
 
 **Beispiel 2** - Einbinden einer externen Seite
 
 Einbinden in der custom.json
 
+(hier wird der Link in einem neuen Tab geöffnet und der Buttom umbenannt)
+
      {
      "component": "ExtLink",  
      "name": "HM-Forum HH4",
      "icon": "control_clear.png",
-     "url": "https://homematic-forum.de/forum/viewtopic.php?f=41&t=79208"
+     "url": "https://homematic-forum.de/forum/viewtopic.php?f=41&t=79208",
+     "new_window":"true",
+     "text":"HM-Forum"
      }
 
-Hinweis: der Link wird im gleichen Fenster geöffnet
 
 ***
 ### Fritzbox und Fritzbox2
