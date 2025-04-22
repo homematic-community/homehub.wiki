@@ -266,12 +266,6 @@ custom.json
 
 Komponente, um Text / HTML Code anzuzeigen
 
-Einbinden in der custom.json
-
-     {
-        "component": "Text",  
-        "text": "Dies ist ein Text der doch etwas länger<br>Test"
-     }
 
 <dl><dd>
 	
@@ -281,6 +275,28 @@ Parameter | Inhalt | Hinweise
 
 
 </dd></dl>
+
+Einfaches Beispiel
+
+Einbinden in der custom.json
+
+     {
+        "component": "Text",  
+        "text": "Dies ist ein Text der doch etwas länger ist"
+     }
+
+
+Beispiel mit formatiertem Text
+
+Einbinden in der custom.json
+
+     {
+        "component": "Text",  
+        "text": "<div style='text-align:right;color:red;'>Dies ist ein Text der doch etwas länger<br> bla<p> Dies ist ein Text</p></div>dies ist ein anderer Text"
+     }
+
+![2025-04-07 19_34_03-HomeHub OMU6](https://github.com/user-attachments/assets/419d078c-b8bd-4f7a-b8fd-e9d4d93438ad)
+
 
 ***
 ### ExtLink
