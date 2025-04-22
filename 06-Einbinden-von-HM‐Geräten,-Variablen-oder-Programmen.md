@@ -301,6 +301,20 @@ Einbinden in der custom.json
 
 Siehe auch https://homematic-forum.de/forum/viewtopic.php?f=41&t=79208&start=310#p798181
 
+***
+
+### Gerätezähler für Wetterstation oder Messaktoren
+
+Für bestimmte Geräte wurde die bisherige Standard-Anzeige des geräteinternen Zählers auf den CCU-Zähler umgestellt.
+Per Parameter kann aber auch wieder auf die alte Anzeige gewechselt werden (s.u.)
+
+umgestellte Geräte (Stand April 2025):
+- HmIP-SWO-PL
+- HmIP-FSM
+- HmIP-PSM xxx
+
+Mittels nicht leerem use_device_counter (zB. "use_device_counter"="true") in der mapping.json oder custom.json kann man auf den Geräte-internen Zähler zurück wechseln.
+
 
 
 
