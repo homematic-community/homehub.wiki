@@ -1,3 +1,5 @@
+## ioBroker
+
 Im folgenden wird beschrieben, wie man Objekte aus ioBroker über die custom.json in Homehub integrieren kann.
 Die Vorgehensweise ist grundsätzlich identisch zur Einbindung von Homematic Geräten, man muss aber beachten, dass verschiedene Parameter hier nicht verfügbar sind, bzw. etwas anders verwendet werden (z.B. "name" oder "color")
 
@@ -134,3 +136,11 @@ Hinweis: nach klicken auf den Namen erscheint ein Eingabefenster mit dem man in 
      }
 ![grafik](https://github.com/homematic-community/homehub/assets/34574073/bf049e28-9ea0-4cbd-be52-c5cc451bce96)
 
+
+
+***
+
+## CCU-Jack
+
+
+... more to come soon
