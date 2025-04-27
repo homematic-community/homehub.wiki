@@ -142,16 +142,149 @@ Hinweis: nach klicken auf den Namen erscheint ein Eingabefenster mit dem man in 
 
 ## CCU-Jack
 
-seit April 25 sind auch 8 ausgewählte Geräte des CCU-Jacks in HH darstellbar.
-Die Darstellung ist jetzt für die grün markierten Gerätesymbole möglich, welche unter CCU-Jack ausgewählt werden können.
+seit April 25 sind auch 8 ausgewählte Geräte des [CCU-Jacks](https://github.com/mdzio/ccu-jack/wiki) in HH darstellbar.
 
-![grafik](https://github.com/user-attachments/assets/a1ec16da-7860-414d-8436-2812d395ad8d)
+Die Darstellung in HH ist jetzt für die grün markierten Gerätesymbole möglich, welche unter CCU-Jack ausgewählt werden können.
+
+![grafik](https://github.com/user-attachments/assets/b9df6d8d-7639-41a0-abfa-3e0072aa56f1)
+
+
 
 CCU-Jack hat keine fest definierten Kanäle zu einem Gerätesymbol. Man klickt sich bis zu 32 beliebige Kanäle selber zusammen. So kann z.B. ein Handsender wie HM-RC-8 Schaltaktoren oder Dimmerkanäle enthalten und keinen Taster.
-Deshalb wurde die Erkennung von CCU-Jack Geräten in die jeweilige Gerätedatei des original HM-Gerätes integriert (z.B. HM-LC-Sw1-DR)  
+Deshalb wurde die Erkennung von CCU-Jack Geräten nicht als eigenständige Definition, sondern in die jeweilige Gerätedatei des original HM-Gerätes integriert (z.B. eines HM-LC-Sw1-DR).
 
-Wird der Partent als CCU-Gerät erkannt und der Datenpunkt ist "STATE", wird er normal als Schalter angeboten.
+Als mögliche Kanaltypen funktionieren bis dato:
+- MQTT-Schaltaktor (mit Rückmeldung)
+- MQTT Tür-/Fensterkontakt
+- MQTT Analogwertempfänger
+- MQTT Temperatur-/Feuchtesensor
+
+Das führt auch dazu, dass alle Kanäle nach einem neuerlichen Import unabhängig von der Art der Kanäle in der gleichen Kategorie auftauchen, die dem originalen HM-Gerät in der mapping.json zugeordnet sind. 
+Beispiele:
+- ein CCU-Jack HM-LC-Sw1-DR unter der Kategorie "Geräte"
+- ein CCU-Jack HmIP-STHO unter der Kategorie "Wetter"
+- ein CCU-Jack HM-RC-19 unter der Kategorie "Sender"
+
+Wird für ein solches Gerät der Partent als CCU-Jack-Gerät erkannt und der Datenpunkt (Kanal) ist "STATE", wird er normal als Schalter angeboten.
 Falls nicht, wird der erste groß geschriebene Datenpunkt genommen.
-, sofern ein andere genommen werden soll, kann dieser über "ccujack_value":"VOLTAGE" (Hier Datenpunkt VOLTAGE) mitgegeben werden in der custom.json.
+Die Ausgabe ist jedoch dann der direkte Wert. Dieser kann "manipuliert" werden indem man sich einen Datenpunkt nach Gusto auswählt Komponente ist egal. Hier gibt es viele Möglichkeiten.
 
-Die Ausgabe ist jedoch dann der direkte Wert. Dieser kann "manipuliert" werden indem man sich einen Datenpunkt nach Gusto auswählt Komponente ist egal. Hier gibt es viele Möglichkeiten, unten angegebenes Beispiel Zeigt °C ohne die Leerzeichen hintendran.
+Parameter für config.json
+
+<html>
+</head>
+<body lang="de-DE" link="#000080" vlink="#800000" dir="ltr">
+<dl><dd>
+	
+Parameter | Inhalt/Zustände | Anwendung & Hinweise
+-- | -- | --
+"name" | "Name des kanals" | so wie in der kategorie angezeigt (analog zu einem original HM-Gerät
+"ccujack_value" | "type laut statelist.cgi" | "STATE, VOLTAGE, ACTUAL_TEMPERATURE, HUMIDITY, PRESS_LONG, PRESS_SHORT"
+"ccujack_component" | "Dateiname des HM(IP)Gerätes" | Referenzgerät für Darstellungsänderung, für Dateinamen siehe /homehub/components, Angabe ohne Dateierweiterung
+"ccujack_datapoint" | "Typ des Datenpunktes zu ccujack_component" | Referenzdatenpunkt für Darstellungsänderung, für Datenpunktbezeichnung siehe z.B. statelist.cgi (type=xxxx)
+
+</dd></dl>
+
+![grafik](https://github.com/user-attachments/assets/a54c24f9-5203-4b15-8ac8-c5d5c71a1574)
+
+**Hinweis:** parameter wie "showtime" oder "color" können auch hier verwendet werden
+
+***
+
+**Beispiel 1**
+unformatierter CCU-JACK MQTT-Schaltaktor mit Rückmeldung und showtime (kann man so schon belassen)
+
+	{
+	"name":"Bad-Miefquirl-Aktor",
+	"icon":"temp_temperature.png",
+	"showtime":"true"
+	}
+![grafik](https://github.com/user-attachments/assets/a2fc183e-8cf1-4d51-96db-7ddb3aea20bf)
+
+***
+**Beispiel 2**
+unformatierter CCU-JACK MQTT-Analogwertempfänger
+
+	{
+	"name":"WZ-Rack-2PM-2-Spannung",
+	"icon":"temp_temperature.png",
+	}
+
+![grafik](https://github.com/user-attachments/assets/0d734aac-1115-49e7-b6c2-fa04ac328bf3)
+
+Ausgabe formatiert mit dem Datenpunkt "VOLTAGE" eines HmIP-PSM-2
+
+![grafik](https://github.com/user-attachments/assets/d50240ae-e436-4b56-9a64-24d960fa2306)
+
+	{
+	"name":"WZ-Rack-2PM-2-Spannung",
+	"icon":"temp_temperature.png",
+	"ccujack_value":"VOLTAGE",
+	"ccujack_component":"HmIP-PSM-2",
+	"ccujack_datapoint":"VOLTAGE"
+	}
+
+![grafik](https://github.com/user-attachments/assets/2855e64c-6180-4ca9-8e65-a347996cd3a7)
+
+***
+**Beispiel 3**
+
+unformatierter CCU-JACK MQTT-Analogwertempfänger
+
+	{
+	"name":"WZ-Rack-2PM-2-Temperatur",
+	"icon":"temp_temperature.png"
+	}
+![grafik](https://github.com/user-attachments/assets/a489f913-89c1-4e42-b5f2-4d8bacccb0c6)
+
+Ausgabe formatiert mit dem Datenpunkt "ACTUAL_TEMPERATURE" eines HmIP-STHO (zusätzlich mit showtime und color)
+
+	{
+	"name":"WZ-Rack-2PM-2-Temperatur",
+	"icon":"temp_temperature.png",
+	"ccujack_value":"VOLTAGE",
+	"ccujack_component":"HmIP-STHO",
+	"ccujack_datapoint":"ACTUAL_TEMPERATURE",
+	"color": "#FF0000",
+	"showtime":"true"
+	}
+
+![grafik](https://github.com/user-attachments/assets/f5a6f897-74ac-4d51-b2e5-c16dc13aea08)
+
+***
+**Beispiel 4**
+
+unformatierter CCU-JACK Tür-/Fensterkontakt
+
+	{
+	"name":"Spueli-DoorState",
+	"icon":"fts_window_2w_tilt.png"
+	}
+
+![grafik](https://github.com/user-attachments/assets/58cf92da-a891-4c58-a94f-494e61a12556)
+
+Ausgabe formatiert mit dem Datenpunkt "STATE" eines HmIP-SWDM
+
+	{
+	"name":"Spueli-DoorState",
+	"icon":"fts_window_2w_tilt.png",
+	"ccujack_value":"STATE",
+	"ccujack_component":"HmIP-SWDM",
+	"ccujack_datapoint":"STATE"
+	}
+
+![grafik](https://github.com/user-attachments/assets/64972e07-43fb-4bd7-b224-9c185d50422f)
+
+***
+
+**Beispiel 5**
+
+unformatierter CCU-JACK HmIP-STHO - für dieses CCU-Jack Gerät ist die Formatierung schon "fertig"
+
+	{
+	"name":"Sonoff-WK-12",
+	"icon":"temp_temperature.png"
+	}
+
+![grafik](https://github.com/user-attachments/assets/9aedfda9-a85e-421d-8747-46edd07971ac)
+
