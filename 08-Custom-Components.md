@@ -261,42 +261,6 @@ custom.json
 
 ![2025-01-19 08_25_31-Window-1](https://github.com/user-attachments/assets/ebe77227-efb0-4fc2-9660-6bc6d2f7f0c7)
 
-***
-### Text
-
-Komponente, um Text / HTML Code anzuzeigen
-
-
-<dl><dd>
-	
-Parameter | Inhalt | Hinweise
--- | -- | --
-"text" | "Text" | Kann Text und HTML Code beinhalten
-
-
-</dd></dl>
-
-Einfaches Beispiel
-
-Einbinden in der custom.json
-
-     {
-        "component": "Text",  
-        "text": "Dies ist ein Text der doch etwas länger ist"
-     }
-
-
-Beispiel mit formatiertem Text
-
-Einbinden in der custom.json
-
-     {
-        "component": "Text",  
-        "text": "<div style='text-align:right;color:red;'>Dies ist ein Text der doch etwas länger<br> bla<p> Dies ist ein Text</p></div>dies ist ein anderer Text"
-     }
-
-![2025-04-07 19_34_03-HomeHub OMU6](https://github.com/user-attachments/assets/419d078c-b8bd-4f7a-b8fd-e9d4d93438ad)
-
 
 ***
 ### ExtLink
@@ -363,6 +327,8 @@ Einbinden in der custom.json
      "new_window":"true",
      "text":"HM-Forum"
      }
+
+![grafik](https://github.com/user-attachments/assets/e2631e0c-7a23-4ba2-8d0b-79fefb9a43df)
 
 
 ***
@@ -676,6 +642,44 @@ Parameter | Inhalt | Hinweise
 
 
 </dd></dl>
+
+***
+### Text
+
+Komponente, um Text / HTML Code anzuzeigen
+
+
+<dl><dd>
+	
+Parameter | Inhalt | Hinweise
+-- | -- | --
+"text" | "Text" | Kann Text und HTML Code beinhalten
+
+
+</dd></dl>
+
+Einfaches Beispiel
+
+Einbinden in der custom.json
+
+     {
+        "component": "Text",  
+        "text": "Dies ist ein Text der doch etwas länger ist"
+     }
+
+
+Beispiel mit formatiertem Text
+
+Einbinden in der custom.json
+
+     {
+        "component": "Text",  
+        "text": "<div style='text-align:right;color:red;'>Dies ist ein Text der doch etwas länger<br> bla<p> Dies ist ein Text</p></div>dies ist ein anderer Text"
+     }
+
+![2025-04-07 19_34_03-HomeHub OMU6](https://github.com/user-attachments/assets/419d078c-b8bd-4f7a-b8fd-e9d4d93438ad)
+
+
 
 ***
 ### weatherunderground
