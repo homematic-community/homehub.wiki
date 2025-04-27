@@ -142,5 +142,16 @@ Hinweis: nach klicken auf den Namen erscheint ein Eingabefenster mit dem man in 
 
 ## CCU-Jack
 
+seit April 25 sind auch 8 ausgewählte Geräte des CCU-Jacks in HH darstellbar.
+Die Darstellung ist jetzt für die grün markierten Gerätesymbole möglich, welche unter CCU-Jack ausgewählt werden können.
 
-... more to come soon
+![grafik](https://github.com/user-attachments/assets/a1ec16da-7860-414d-8436-2812d395ad8d)
+
+CCU-Jack hat keine fest definierten Kanäle zu einem Gerätesymbol. Man klickt sich bis zu 32 beliebige Kanäle selber zusammen. So kann z.B. ein Handsender wie HM-RC-8 Schaltaktoren oder Dimmerkanäle enthalten und keinen Taster.
+Deshalb wurde die Erkennung von CCU-Jack Geräten in die jeweilige Gerätedatei des original HM-Gerätes integriert (z.B. HM-LC-Sw1-DR)  
+
+Wird der Partent als CCU-Gerät erkannt und der Datenpunkt ist "STATE", wird er normal als Schalter angeboten.
+Falls nicht, wird der erste groß geschriebene Datenpunkt genommen.
+, sofern ein andere genommen werden soll, kann dieser über "ccujack_value":"VOLTAGE" (Hier Datenpunkt VOLTAGE) mitgegeben werden in der custom.json.
+
+Die Ausgabe ist jedoch dann der direkte Wert. Dieser kann "manipuliert" werden indem man sich einen Datenpunkt nach Gusto auswählt Komponente ist egal. Hier gibt es viele Möglichkeiten, unten angegebenes Beispiel Zeigt °C ohne die Leerzeichen hintendran.
