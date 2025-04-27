@@ -2,13 +2,13 @@ Homehub ist eine Visualisierung, um HM-Geräte, Variablen, Programme aus einer C
 Homehub wird seit 2015 kontinuierlich weiter entwickelt.
 Haupt-Augenmerk lag und liegt auf der Einfachheit und Übersichtlichkeit.
 Eingebunden werden Geräte, Heizungsgruppen, virtuelle Taster, CCU-Systemvariablen und CCU-Programme.
+Desweiteren ist jetzt auch das Einbinden von ausgewählten CCU-Jack Datenpunkten möglich (mehr in Kapitel 7)
 
 Unterstützt werden z.Z. >200 Homematic Geräte (HM, HMW, HmIP, HmIPW) sowie ausgewählte CuxD Geräte. 
 
 Mit Homehub 4 wurde erstmalig auch die Möglichkeit geschaffen, Geräte/Objekte aus ioBroker zu nutzen. 
 Fokus war auf den wichtigsten Objekten (Schalter, Taster, Dimmer, Werte/Texte, Programme triggern). Es können jetzt  z.B. viele Zigbee-, Tasmota-, native Sonoff/Shelly/Tuja-Geräte oder Info-Adapter mit integriert werden. MQTT i.d.R. nur über den Umweg von Skript oder Node-Red (Ausnahme: Shelly Adapter).
 
-Virtuelle CCU-Jack Geräte werden nicht unterstützt (Einbindung ggfls. über den Umweg virtueller Taster/Systemvariablen oder CuxD exec Schalter/Taster).
 
 Dieses WIKI soll helfen, den Einstieg zu erleichtern - insbesondere auch für jene, bei denen z.B. PHP-Programmierung, json-Syntax, o.ä. nicht Bestandteil der Muttermilch waren (so wie bei mir).
 
@@ -25,6 +25,12 @@ seit Version 4.1.4 (März 2025) wurde auch ein change-log für die wichtigsten �
 ***
 
 ### **Changelog:**
+
+**27.04.2025**
+* Kapitel 06 Einbinden von HM‐Geräten - add: Gerätezähler für Wetterstation oder Messaktoren
+* 07 Sonstige Integrationen - neu: CCU-Jack Integration
+* Kapitel 08 ExtLink - Anpassungen für "new_window" und "text"
+* Kapitel 10 add: Development Mode hinzugefügt (by steingarten)
 
 **19.04.2025**
 * Kapitel 10 Development Mode - Einrichten einer Testumgebung für nicht vorhandene Geräte
