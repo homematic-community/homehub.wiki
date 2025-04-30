@@ -4,7 +4,7 @@ Haupt-Augenmerk lag und liegt auf der Einfachheit und Übersichtlichkeit.
 Eingebunden werden Geräte, Heizungsgruppen, virtuelle Taster, CCU-Systemvariablen und CCU-Programme.
 Desweiteren ist jetzt auch das Einbinden von ausgewählten CCU-Jack Datenpunkten möglich (mehr in Kapitel 7)
 
-Unterstützt werden z.Z. >200 Homematic Geräte (HM, HMW, HmIP, HmIPW) sowie ausgewählte CuxD Geräte. 
+Unterstützt werden z.Z. >200 Homematic Geräte (HM, HMW, HmIP, HmIPW) sowie ausgewählte CuxD bzw. CCU-Jack Geräte. 
 
 Mit Homehub 4 wurde erstmalig auch die Möglichkeit geschaffen, Geräte/Objekte aus ioBroker zu nutzen. 
 Fokus war auf den wichtigsten Objekten (Schalter, Taster, Dimmer, Werte/Texte, Programme triggern). Es können jetzt  z.B. viele Zigbee-, Tasmota-, native Sonoff/Shelly/Tuja-Geräte oder Info-Adapter mit integriert werden. MQTT i.d.R. nur über den Umweg von Skript oder Node-Red (Ausnahme: Shelly Adapter).
