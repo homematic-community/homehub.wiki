@@ -26,6 +26,10 @@ seit Version 4.1.4 (März 2025) wurde auch ein change-log für die wichtigsten �
 
 ### **Changelog:**
 
+**14.09.2025**
+* Kapitel 07 Sonstige Integrationen - CCU-Jack - Anpassung
+* Kapitel 08 NEU: Custom Components - Google Kalender
+
 **27.04.2025**
 * Kapitel 06 Einbinden von HM‐Geräten - add: Gerätezähler für Wetterstation oder Messaktoren
 * 07 Sonstige Integrationen - neu: CCU-Jack Integration
