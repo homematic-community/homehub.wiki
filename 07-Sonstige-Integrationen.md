@@ -187,7 +187,9 @@ Parameter | Inhalt/Zustände | Anwendung & Hinweise
 
 ![grafik](https://github.com/user-attachments/assets/a54c24f9-5203-4b15-8ac8-c5d5c71a1574)
 
-**Hinweis:** parameter wie "showtime" oder "color" können auch hier verwendet werden
+**Hinweis:** 
+- Parameter wie "showtime" oder "color" können auch hier verwendet werden
+- Wenn nicht wird der erste GROßgeschriebene Datenpunkt, sofern ein anderer genommen werden soll, kann dieser über "ccujack_value":"VOLTAGE" (Hier Datenpunkt VOLTAGE) in der custom.json mitgegeben werden.
 
 ***
 
