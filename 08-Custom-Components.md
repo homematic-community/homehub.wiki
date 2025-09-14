@@ -391,6 +391,50 @@ Parameter | Inhalt | Hinweise
 </dd></dl>
 
 ***
+### Google Kalender
+
+Komponente, um Termine aus einem oder mehreren Google Kalendern anzuzeigen
+
+<html>
+</head>
+<body lang="de-DE" link="#000080" vlink="#800000" dir="ltr">
+<dl><dd>
+	
+Parameter | Inhalt | Hinweise
+-- | -- | --
+"url" | "url-1;url-2;url-x" | [URL's zum Google Kalender (https://pfad-zur-ics.datei)
+"aufgeklappt" | "0|1" | 0 zugeklappt 1 aufgeklappt - standard 1
+"beschreibung" | "0|1" | z.Z. ohne Funktion
+"tage" | Zahl" | Anzahl der angezeigten Tage
+"height" | "0-npx" | Anzeigehöhe in Pixeln
+
+</dd></dl>
+
+Den Link zum Kalender erhält ihr in der Weboberfläche von Google.
+Mit dieser Adresse können Sie von anderen Anwendungen aus auf den Kalender zugreifen, ohne ihn öffentlich zu machen.
+
+<img width="981" height="581" alt="grafik" src="https://github.com/user-attachments/assets/30bf11b2-8bed-4358-9d20-1d3e39dc8864" />
+
+
+**Beispiel**
+
+
+Einbinden in der custom.json
+
+     {
+     "component":"ical_calendar",
+     "name":"Familienkalender",
+     "icon":"time_calendar.png",
+     "url":"https://pfad-zur-ics.datei",
+     "aufgeklappt":"1",
+     "anzahl":"8",
+     "height":"400px"
+     }
+
+<img width="399" height="188" alt="2025-08-21 19_19_57-C__Users_schmc_AppData_Local_Temp_fz3temp-2_custom json - Notepad++" src="https://github.com/user-attachments/assets/a0839e77-19df-42c0-8fe6-cc64306396bd" />
+
+
+***
 ### Iframe
 
 Einbinden einer URL, welche dann in einem Iframe innerhalb von Homehub angezeigt wird.
