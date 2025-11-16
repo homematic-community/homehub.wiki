@@ -688,9 +688,9 @@ Parameter | Inhalt | Hinweise
 </dd></dl>
 
 ***
-### Text
+### Text / Bild / HTML-Code
 
-Komponente, um Text / HTML Code anzuzeigen
+Komponente, um Text / Bilder / HTML Code anzuzeigen
 
 
 <dl><dd>
@@ -723,6 +723,14 @@ Einbinden in der custom.json
 
 ![2025-04-07 19_34_03-HomeHub OMU6](https://github.com/user-attachments/assets/419d078c-b8bd-4f7a-b8fd-e9d4d93438ad)
 
+Beispiel mit Bild
+
+Einbinden in der custom.json
+
+     {
+        "component": "Text",  
+        "text": "nun kommt Text oder sonstiges <img src='bildurl.jpg' alt='Beschreibung'> <br> das war's."
+     }
 
 
 ***
