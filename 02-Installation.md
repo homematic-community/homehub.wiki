@@ -6,7 +6,7 @@ Mit Version 4.1 wurde der Zugriff auf die CCU von XML-API auf Homematic Script u
 
 ### Voraussetzungen
 Für die Verwendung von Homehub gelten folgende Vorrausetzungen:
-* Webserver mit mindestens PHP 7.2 (aktuell 8.3)
+* Webserver mit mindestens PHP 7.2 (aktuell 8.4)
 * Module php-xml (mit simplexml) und php-curl müssen installiert und aktiviert sein.
 * Falls auch Geräte/Objekte aus ioBroker genutzt werden sollen, der ioBroker adapter simpleapi (https://www.iobroker.net/#de/adapters/adapterref/iobroker.simple-api/README.md)
 * CCU Firewall muß den Zugriff auf die Remote Homematic-Script API zulassen.
@@ -37,6 +37,7 @@ Als Webserver wird hier Apache 2 samt Modulen verwendet.
 Für andere Distributionen und/oder Webserver wird auf die entsprechende Dokumentation verwiesen.
 
 **1. WebServer & PHP installieren. **
+
 `sudo wget -qO /etc/apt/trusted.gpg.d/php.gpg https://packages.sury.org/php/apt.gpg
 
 `sudo echo "deb https://packages.sury.org/php/ $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/php.list`
