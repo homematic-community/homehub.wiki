@@ -89,7 +89,10 @@ Diese werden an verschiedener Stelle gebraucht. Möglichkeiten, diese für das j
 ***
 
 ### Neue / fehlende Geräte
-Falls es sich um ein Gerät handelt, dass es schon gibt, nur einen Update seitens EQ3 erfahren hat (damit auch eine andere Bezeichnung), kann wie folgt vorgegangen werden.
+
+Grundsätzlich kann Homehub anzeigen, was in der export.json vorhanden ist.
+
+Falls es sich um ein Gerät handelt, dass es schon in Homehub (/components) gibt, nur einen Update seitens EQ3 erfahren hat (damit auch eine andere Bezeichnung), kann wie folgt vorgegangen werden.
 
 Beispiel: HmIP-BBL vorhanden, HmIP-BBL-2 noch nicht
 
