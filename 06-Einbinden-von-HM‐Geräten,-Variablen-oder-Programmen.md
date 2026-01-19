@@ -195,6 +195,7 @@ Die Anzeige wird jetzt auch für bestimmte Funkmodule nativ unterstützt (RPI-RF
 
 ![2025-01-06 15_05_37-Window](https://github.com/user-attachments/assets/6d0ec767-bd76-42c9-ba2d-a916f774fcd3)
 
+ab Version vom 25.12.25 wurde auch die Anzeige für HmIP HAP integriert.
 
 ***
 
