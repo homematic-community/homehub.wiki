@@ -95,7 +95,8 @@ Parameter | Inhalt/Zustände | Anwendung & Hinweise
 ‍"showtime" | "true \| false" | Nur bestimmte Geräte, siehe Kapitel zu showtime
 ‍"showstate" | "true \| false" | für CCU-Programme zur Visualisierung und schalten von Bedienbarkeit, siehe unten
 "precision" | "Zahl" | Rundung auf "Zahl"-Nachkommastellen, nur für Systemvariablen des Typs Zahl
-
+"presets_id" | "Zahl" | für das Einbinden der Effekte für RGBW-Controller - siehe HmIP-RGBW weiter unten, bzw. unter ioBroker Intergration
+"presets_text" | "beliebiger text" | für das Einbinden der Effekte für RGBW-Controller - siehe HmIP-RGBW weiter unten, bzw. unter ioBroker Intergration
 </dd></dl>
 <p style="line-height: 100%; margin-bottom: 0cm"><br/>
 
@@ -264,6 +265,30 @@ Beispiele für einen CUxD-System-Exec-Taster
 
 ***
 
+### HmIP-RGBW-Controller Effektauswahl
+
+mit Version vom 10.12.25 können jetzt auch Auswahl-Buttoms für die max. 10 Effekte (presets) des HmIP Controllers in HH angezeigt werden.
+Die Buttons werden sichtbar, wenn man den Gerätenamen anwählt (so wie z.B. beim Rolladenaktor)
+
+Um Auswahl-Buttons anzuzeigen, definiert man in der config.json einfach:
+* die laufende Nummer(n) (1-10) des/der presets unter "presets_id" für welche ein Button angezeigt werden soll
+* sowie die jeweils gewünschten Texte für die Anzeige unter "presets_text"
+
+Beispiel für alle 10 Effekte der original Firmware
+<img width="1510" height="115" alt="grafik" src="https://github.com/user-attachments/assets/745cb6aa-4e09-4a3e-90e7-d0c15db33711" />
+
+	{
+	"name":"HmIP-RGBW:1",
+	"icon":"light_led_stripe_rgb.png",
+	"display_name":"HmIP-RGBW Test",
+	"color":"#FF8800",
+	"presets_id":"1,2,3,4,5,6,7,8,9,10",
+	"presets_text":"Lagerfeuer,Regenbogen,Sonnenaufgang,Sonnenuntergang,Effekt5,Waldstimmung,Effekt7,Effekt8,Signal Rot,grünes pulsieren"
+	},
+
+Ref.: https://homematic-forum.de/forum/viewtopic.php?p=848837#p848837
+
+***
 
 ### FALMOT einbinden
 
