@@ -26,6 +26,12 @@ seit Version 4.1.4 (März 2025) wurde auch ein change-log für die wichtigsten �
 
 ### **Changelog:**
 
+**19.01.2026**
+* Kapitel 06 Einbinden von HM‐Geräten - Duty Cycle - HmIP-HAP integriert
+* Kapitel 06 Einbinden von HM‐Geräten - neu: HmIP-RGBW-Controller Effektauswahl
+* Kapitel 07 Sonstige Integrationen - neu: Effekte bei RGBW-Controllern
+* Kapitel 10 Tips & Tricks - Neue / fehlende Geräte: Hinweis auf Export.json
+
 **14.09.2025**
 * Kapitel 07 Sonstige Integrationen - CCU-Jack - Anpassung
 * Kapitel 08 NEU: Custom Components - Google Kalender
