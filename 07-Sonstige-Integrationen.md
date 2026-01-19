@@ -137,6 +137,63 @@ Hinweis: nach klicken auf den Namen erscheint ein Eingabefenster mit dem man in 
 ![grafik](https://github.com/homematic-community/homehub/assets/34574073/bf049e28-9ea0-4cbd-be52-c5cc451bce96)
 
 
+***
+
+### RGBW-Controller Effektauswahl
+
+mit Version vom 10.12.25 können jetzt auch analog zum HmIP-RGBW-Controller auch Auswahl-Buttoms für Effekte verschiedener nicht HM-Controller angezeigt werden. 
+Voraussetzung ist, das es ein beschreibbares ioBroker-Objekt vom Typ Zahl oder text gibt, mit dem solche Effekte ausgewählt werden können.
+Getestet wurde diese Funktion mit:
+* WLED-RGBW-Controller (hier wird die Effekt-Nummer bzw. Favourit eine beliebige Zahl zugeordnet)
+* Paulmann-Zigbee-RGB-Controller (hier gibt es fest vordefinierte Effekte mit bezeichnungen vom Typ Text)
+* Tuya RGB Light Bar
+
+Die Buttons werden sichtbar, wenn man den Gerätenamen anwählt (so wie z.B. beim Rolladenaktor)
+
+Um Auswahl-Buttons anzuzeigen, definiert man in der config.json einfach:
+* die Nummer(n) oder Textbezeichnung des/der presets unter "presets_id" für welche ein Button angezeigt werden soll (dieser wert wird dann in das ioBroker-Objekt geschrieben)
+* sowie die jeweils gewünschten (beliebigen) Texte für die Anzeige unter "presets_text"
+
+**Beispiel für WLED-RGBW-Controller (Zahl als ID)**
+
+bei WLED wird einem Effekt bzw. Favourit eine frei wählbare Zahl zugeordnet, Diese Zahlen werden unter "presets_id" verwendet.
+<img width="1503" height="108" alt="grafik" src="https://github.com/user-attachments/assets/b9d73c8a-7b7b-426c-9386-d748677a2cb0" />
+
+     {
+     "component":"ioBroker", 
+     "api":"http://192.168.178.66:8087",	
+     "name":"Fenster RGB _____ Helligkeit | Farbe | Ein/Aus",
+     "icon":"light_led_stripe_rgb.png",
+     "objekt":"wled.0.68fe7180c930.seg.0.bri,wled.0.68fe7180c930.seg.0.col.0_HEX,wled.0.68fe7180c930.on,wled.0.68fe7180c930.ps",
+     "modus":"dimmer,color,toggle,presets",
+     "unit":"100",
+     "operate":"true",
+     "presets_id":"1,2,3,10",
+     "presets_text":"Arbeit,myCandle,myAurora,myColorwaves",
+     "showtime":"true",
+     "color":"#F8F8FF",
+     },
+
+**Beispiel für Paulmann Zigbee RGBW-Controller (Text als ID)**
+
+bei diesem Controller gibt es eine Reihe von fest vorgegebenen Effekten. Die Namen dieser Effekte werden unter "presets_id" verwendet.
+<img width="1435" height="319" alt="grafik" src="https://github.com/user-attachments/assets/524bf5f1-0b90-46a8-9e9a-27df7d7f0393" />
+<img width="1502" height="107" alt="grafik" src="https://github.com/user-attachments/assets/557793b8-22ec-4ddd-bd29-8979a016924b" />
+
+     {
+     "component":"ioBroker", 
+     "api":"http://192.168.178.66:8087",	
+     "name":"Schrankwand _____ Helligkeit | Farbe | Ein/Aus",
+     "icon":"light_led_stripe_rgb.png",
+     "objekt":"zigbee.0.a4c13800aa464550.brightness,zigbee.0.a4c13800aa464550.color,zigbee.0.a4c13800aa464550.state,zigbee.0.a4c13800aa464550.effect",
+     "modus":"dimmer,color,toggle,presets",
+     "presets_id":"blink,breathe",
+     "presets_text":"Preset #1, Preset #2",
+     "color":"#F8F8FF"
+     },
+
+
+Ref.: https://homematic-forum.de/forum/viewtopic.php?p=848837#p849294
 
 ***
 
