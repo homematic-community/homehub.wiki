@@ -25,7 +25,7 @@ Es empfiehlt sich hier nicht Voll-, sondern Eingeschränkten Zugriff einzustelle
 - "config.template.php“ in "config.php“
 - "custom.template.php“ in "custom.php“
 
-4. In der Datei "config.php" dann folgende Variablen anpassen, siehe 3.1.2
+4. In der Datei "config.php" dann folgende Variablen anpassen, siehe Abschnitt 4 - Grundeinstellungen
 5. Aufruf von Homehub dann mit IpdesWebservers/homehub/
 6. Geräteimport & Konfiguration der Menüleiste/Seiten, siehe Abschnitte 3.3 und 3.4
 
