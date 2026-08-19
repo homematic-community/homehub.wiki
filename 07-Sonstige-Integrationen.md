@@ -26,7 +26,7 @@ Parameter | Inhalt/Zustände | Anwendung & Hinweise
 "modus" | "midasmode" | speziell für ioBroker.midas-aquatemp Adapter [siehe hier](https://homematic-forum.de/forum/viewtopic.php?p=808037#p808203)
 "unit" | 1. "beliebig";  2. "Zahl" | 1. für Parameter = "text" ← zeigt Text, z.B. Einheit \| 2. für Parameter = "dimmer" ← max. Wert in ioB
 "label" | "beliebig" | Nur für "program", ändert Bezeichnung des Buttoms
-„showtime“‍ | „true \| false“ | Zeigt letzten Timestamp des Objektes. Gültig für toggle, program, text, dimmer, color, siehe Beispiel 3
+"showtime" | "true \| false" | Zeigt letzten Timestamp des Objektes. Gültig für toggle, program, text, dimmer, color, siehe Beispiel 3
 
 
 </dd></dl>
